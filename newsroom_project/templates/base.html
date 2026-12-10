@@ -208,9 +208,15 @@
 
     <!-- Pie de página -->
     <footer class="site-footer">
-        <div class="wrap footer-bottom">
-            <p>Actualidad FNES · Edición digital</p>
-        </div>
+        <div class="footer-brand">
+			<span>ACTUALIDAD FNES · EDICIÓN DIGITAL</span>
+
+			{% if user.is_authenticated %}
+				<span>{{ user.username }}</span>
+			{% else %}
+				<a href="{% url 'login' %}">Ingresar</a>
+			{% endif %}
+		</div>
     </footer>
 
     <script src="{% static 'js/vendor/bootstrap.bundle.min.js' %}"></script>
