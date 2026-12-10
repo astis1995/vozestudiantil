@@ -1,0 +1,16 @@
+from django.contrib import admin
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+from articles import views
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("accounts/", include("accounts.urls")),
+    path("", views.home, name="home"),
+    path("articulo/<slug:slug>/", views.article_detail, name="article_detail"),
+    path("redaccion/", views.dashboard, name="dashboard"),
+    path("redaccion/nuevo/", views.article_create, name="article_create"),
+    path("redaccion/<int:pk>/editar/", views.article_edit, name="article_edit"),
+    path("redaccion/<int:pk>/publicar/", views.article_publish, name="article_publish"),
+    path("redaccion/<int:pk>/eliminar/", views.article_delete, name="article_delete"),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

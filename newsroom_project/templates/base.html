@@ -1,0 +1,218 @@
+
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Actualidad FNES{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .portal {
+            max-width: 1120px;
+            margin: 38px auto;
+            padding: 0 22px;
+        }
+
+        .portal h1,
+        .portal h2 {
+            font-family: Georgia, serif;
+        }
+
+        .portal-card {
+            border-bottom: 1px solid #ddd;
+            padding: 22px 0;
+        }
+
+        .portal-card h2 {
+            font-size: 30px;
+        }
+
+        .portal-meta {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .portal-form {
+            max-width: 900px;
+        }
+
+        .portal-form label {
+            font-weight: 700;
+            margin: 15px 0 6px;
+        }
+
+        .editor-body {
+            min-height: 420px;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .portal-cover {
+            width: 100%;
+            max-height: 430px;
+            object-fit: cover;
+            margin: 20px 0;
+        }
+
+        .article-copy {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            line-height: 1.85;
+            white-space: pre-line;
+            max-width: 760px;
+        }
+
+        .msg {
+            padding: 10px 14px;
+            background: #f3f0e8;
+            margin: 10px 0;
+        }
+
+        .btn-news {
+            background: #171717;
+            color: white;
+            padding: 9px 16px;
+            text-decoration: none;
+            border: 0;
+            display: inline-block;
+        }
+
+        .btn-outline-news {
+            border: 1px solid #333;
+            padding: 8px 14px;
+            color: #222;
+            text-decoration: none;
+            background: white;
+        }
+
+        .portal input,
+        .portal select,
+        .portal textarea {
+            max-width: 100%;
+        }
+
+        .site-footer a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <div class="topbar">
+        <div class="wrap tb-left">
+            <span>ACTUALIDAD FNES</span>
+        </div>
+    </div>
+
+    <!-- Cabecera principal -->
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+
+            <div class="mh-side">
+                <span class="kicker">EDICIÓN DIGITAL</span>
+            </div>
+
+            <a href="{% url 'home' %}" class="nameplate">
+                <span class="the">Frente Nacional de Estudiantes de Secundaria</span>
+                <span class="word">Voz Estudiantil</span>
+                <span class="sub">Información y análisis</span>
+            </a>
+
+            <div class="mh-side">
+                {% if user.is_authenticated %}
+                    <span>{{ user.username }}</span>
+                {% else %}
+                    <a href="{% url 'login' %}">Ingresar</a>
+                {% endif %}
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Navegación -->
+<div class="nav-bar">
+    <div class="wrap nav-inner">
+
+        <nav class="main-nav">
+            <button class="nav-close" type="button" aria-label="Cerrar menú">
+                &times;
+            </button>
+
+            <ul>
+                <li>
+                    <a href="{% url 'home' %}">Portada</a>
+                </li>
+
+                {% if user.is_authenticated %}
+                    {% if user.profile.role == "writer" or user.profile.role == "admin" or user.is_staff %}
+                        <li>
+                            <a href="{% url 'dashboard' %}">Redacción</a>
+                        </li>
+                    {% endif %}
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                    <li>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button class="btn-outline-news" type="submit">
+                                Salir
+                            </button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li>
+                        <a href="{% url 'login' %}">Ingresar</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+
+        <button class="nav-toggle" type="button" aria-label="Abrir menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</div>
+
+<div class="nav-backdrop"></div>
+
+    <div class="nav-backdrop"></div>
+
+    <!-- Mensajes del sistema -->
+    {% if messages %}
+        <div class="portal">
+            {% for message in messages %}
+                <div class="msg">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Contenido de cada página -->
+    {% block content %}
+    {% endblock %}
+
+    <!-- Pie de página -->
+    <footer class="site-footer">
+        <div class="wrap footer-bottom">
+            <p>Actualidad FNES · Edición digital</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/vendor/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

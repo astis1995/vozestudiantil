@@ -1,0 +1,177 @@
+
+{% extends "base.html" %}
+
+{% block title %}Voz Estudiantil — Portada{% endblock %}
+
+{% block content %}
+
+<main id="main">
+
+    {% if articles %}
+
+    <section class="frontpage wrap" id="frontpage">
+
+        <div class="fp-grid {% if articles|length == 1 %}fp-grid--single{% else %}fp-grid--two{% endif %}">
+
+            <!-- NOTICIA PRINCIPAL -->
+            <article class="lead" data-reveal>
+
+                {% if articles.0.cover %}
+                <a class="frame frame--3x2"
+                   href="{% url 'article_detail' articles.0.slug %}">
+                    <img src="{{ articles.0.cover.url }}"
+                         alt="{{ articles.0.title }}">
+                </a>
+                {% endif %}
+
+                <span class="kicker">
+                    <span class="tag tag--solid">{{ articles.0.category }}</span>
+                    En portada
+                </span>
+
+                <h1 class="lead-title">
+                    <a href="{% url 'article_detail' articles.0.slug %}">
+                        {{ articles.0.title }}
+                    </a>
+                </h1>
+
+                {% if articles.0.subtitle %}
+                <p class="lead-dek">{{ articles.0.subtitle }}</p>
+                {% endif %}
+
+                <div class="lead-foot">
+                    <span class="byline">
+                        Por <strong>{{ articles.0.author.get_full_name|default:articles.0.author.username }}</strong>
+                    </span>
+                    <span class="dot"></span>
+                    <span class="dateline">
+                        {{ articles.0.published_at|date:"d/m/Y" }}
+                    </span>
+                </div>
+
+                {% if articles|length == 1 %}
+                <div class="single-story-link">
+                    <a class="btn btn--press"
+                       href="{% url 'article_detail' articles.0.slug %}">
+                        Leer noticia completa
+                    </a>
+                </div>
+                {% endif %}
+
+            </article>
+
+            <!-- NOTICIAS SECUNDARIAS -->
+            {% if articles|length > 1 %}
+            <aside class="rail">
+
+                <div class="rail-head">Más noticias</div>
+
+                {% for article in articles|slice:"1:4" %}
+                <article class="sstory" data-reveal>
+
+                    {% if article.cover %}
+                    <a class="frame frame--16x9"
+                       href="{% url 'article_detail' article.slug %}">
+                        <img src="{{ article.cover.url }}"
+                             alt="{{ article.title }}">
+                    </a>
+                    {% endif %}
+
+                    <span class="kicker kicker--ink">
+                        {{ article.category }}
+                    </span>
+
+                    <h3>
+                        <a class="hl"
+                           href="{% url 'article_detail' article.slug %}">
+                            {{ article.title }}
+                        </a>
+                    </h3>
+
+                    <p class="byline">
+                        Por <strong>{{ article.author.get_full_name|default:article.author.username }}</strong>
+                    </p>
+
+                </article>
+                {% endfor %}
+
+            </aside>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <!-- RESTO DE NOTICIAS -->
+    {% if articles|length > 4 %}
+    <section class="section band" id="top-stories">
+        <div class="wrap">
+
+            <div class="sec-head">
+                <h2>Últimas noticias</h2>
+                <span class="rule"></span>
+            </div>
+
+            <div class="story-grid">
+                {% for article in articles|slice:"4:" %}
+                <article class="story-card" data-reveal>
+
+                    {% if article.cover %}
+                    <a class="frame frame--16x9"
+                       href="{% url 'article_detail' article.slug %}">
+                        <img src="{{ article.cover.url }}"
+                             alt="{{ article.title }}">
+                    </a>
+                    {% endif %}
+
+                    <div class="meta">
+                        <span class="tag tag--ink">{{ article.category }}</span>
+                        <span class="dateline">{{ article.published_at|date:"d/m/Y" }}</span>
+                    </div>
+
+                    <h3>
+                        <a class="hl"
+                           href="{% url 'article_detail' article.slug %}">
+                            {{ article.title }}
+                        </a>
+                    </h3>
+
+                    {% if article.subtitle %}
+                    <p>{{ article.subtitle }}</p>
+                    {% endif %}
+
+                    <p class="byline">
+                        Por <strong>{{ article.author.get_full_name|default:article.author.username }}</strong>
+                    </p>
+
+                </article>
+                {% endfor %}
+            </div>
+
+        </div>
+    </section>
+    {% endif %}
+
+    {% else %}
+
+    <section class="frontpage wrap">
+        <div class="empty-frontpage">
+            <span class="kicker">Voz Estudiantil</span>
+            <h1>Las noticias, explicadas.</h1>
+            <p>Información, reportajes y análisis.</p>
+            <p>Aún no hay artículos publicados.</p>
+
+            {% if user.is_authenticated %}
+                {% if user.profile.role == "writer" or user.profile.role == "admin" or user.is_staff %}
+                <a class="btn btn--press" href="{% url 'dashboard' %}">
+                    Ir a la redacción
+                </a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </section>
+
+    {% endif %}
+
+</main>
+
+{% endblock %}

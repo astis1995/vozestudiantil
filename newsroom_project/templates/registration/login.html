@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}Ingresar — The Gazette{% endblock %}{% block content %}<main class="portal portal-form"><h1>Ingresar a la redacción</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn-news" type="submit">Ingresar</button><input type="hidden" name="next" value="{{ next }}"></form></main>{% endblock %}
