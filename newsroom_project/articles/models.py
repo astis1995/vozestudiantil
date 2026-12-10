@@ -22,6 +22,15 @@ class Article(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     published_at = models.DateTimeField(blank=True, null=True)
+    is_featured = models.BooleanField(
+        "Mostrar en portada",
+        default=False,
+    )
+
+    is_archived = models.BooleanField(
+        "Artículo archivado",
+        default=False,
+    )
     class Meta:
         ordering = ["-published_at", "-created_at"]
     def save(self, *args, **kwargs):

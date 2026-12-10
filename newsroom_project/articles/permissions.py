@@ -6,7 +6,11 @@ def writer_required(view):
     @login_required
     @wraps(view)
     def wrapped(request, *args, **kwargs):
-        role = getattr(getattr(request.user, "profile", None), "role", "reader")
+        role = getattr(
+            getattr(request.user, "account_profile", None),
+            "role",
+            "reader",
+        )
         if role not in ("writer", "admin") and not request.user.is_staff:
             messages.error(request, "Tu cuenta no tiene permisos de redacción.")
             return redirect("home")

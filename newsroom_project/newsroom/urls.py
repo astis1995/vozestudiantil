@@ -13,4 +13,15 @@ urlpatterns = [
     path("redaccion/<int:pk>/editar/", views.article_edit, name="article_edit"),
     path("redaccion/<int:pk>/publicar/", views.article_publish, name="article_publish"),
     path("redaccion/<int:pk>/eliminar/", views.article_delete, name="article_delete"),
+    path(
+        "redaccion/<int:pk>/archivar/",
+        views.article_archive,
+        name="article_archive",
+    ),
+
+    path(
+        "redaccion/<int:pk>/restaurar/",
+        views.article_unarchive,
+        name="article_unarchive",
+    ),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
