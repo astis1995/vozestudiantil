@@ -719,3 +719,35 @@ a:hover { text-decoration: none; }
 .footer-brand a:hover {
     text-decoration: underline;
 }
+
+/* ===================== MOBILE MENU BUTTON ===================== */
+
+@media (min-width: 901px) {
+    .nav-toggle {
+        display: none !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .nav-inner {
+        min-height: 58px;
+        justify-content: flex-end;
+    }
+
+    .nav-toggle {
+        display: inline-flex !important;
+        margin-left: auto;
+        position: relative;
+        z-index: 1000;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        background: var(--card);
+    }
+
+    .nav-toggle:focus-visible {
+        outline: 3px solid var(--press);
+        outline-offset: 3px;
+    }
+}
