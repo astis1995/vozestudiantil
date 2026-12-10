@@ -207,17 +207,17 @@
     {% endblock %}
 
     <!-- Pie de página -->
-    <footer class="site-footer">
-        <div class="footer-brand">
-			<span>ACTUALIDAD FNES · EDICIÓN DIGITAL</span>
+	<footer class="site-footer">
+		<div class="wrap footer-bottom">
+			<p>Actualidad FNES · Edición digital</p>
 
 			{% if user.is_authenticated %}
 				<span>{{ user.username }}</span>
 			{% else %}
-				<a href="{% url 'login' %}">Ingresar</a>
+				<a href="{% url 'login' %}" class="footer-login">Ingresar</a>
 			{% endif %}
 		</div>
-    </footer>
+	</footer>
 
     <script src="{% static 'js/vendor/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'js/main.js' %}"></script>
