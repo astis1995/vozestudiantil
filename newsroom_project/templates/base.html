@@ -119,13 +119,7 @@
             <div class="mh-side mh-side--left">
                 <span class="kicker">EDICIÓN DIGITAL</span>
 
-                {% if user.is_authenticated %}
-                    <span class="masthead-user">{{ user.username }}</span>
-                {% else %}
-                    <a href="{% url 'login' %}" class="masthead-login">
-                        Ingresar
-                    </a>
-                {% endif %}
+                
             </div>
 
             <a href="{% url 'home' %}" class="nameplate">
