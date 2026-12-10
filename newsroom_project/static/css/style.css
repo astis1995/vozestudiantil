@@ -794,3 +794,31 @@ a:hover { text-decoration: none; }
         border-radius: 2px;
     }
 }
+
+/* FIX: capas del menú móvil */
+@media (max-width: 900px) {
+
+    /* La barra debe quedar por encima del fondo oscuro */
+    .nav-bar {
+        z-index: 1201 !important;
+    }
+
+    /* El fondo queda debajo del menú */
+    .nav-backdrop {
+        z-index: 1200 !important;
+    }
+
+    /* El menú y sus opciones quedan por encima del fondo */
+    .main-nav {
+        z-index: 1202 !important;
+        pointer-events: auto;
+    }
+
+    .main-nav a,
+    .main-nav button,
+    .main-nav form {
+        pointer-events: auto;
+        position: relative;
+        z-index: 1203;
+    }
+}
