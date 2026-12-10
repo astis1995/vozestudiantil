@@ -751,3 +751,46 @@ a:hover { text-decoration: none; }
         outline-offset: 3px;
     }
 }
+/* Botón de menú móvil en la barra superior */
+
+@media (min-width: 901px) {
+    .topbar .nav-toggle {
+        display: none !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .topbar .tb-left {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .topbar .nav-toggle {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        margin-left: auto;
+
+        border: 1px solid rgba(255,255,255,.5);
+        background: transparent;
+        cursor: pointer;
+        position: relative;
+        z-index: 1001;
+    }
+
+    .topbar .nav-toggle span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: #ffffff;
+        border-radius: 2px;
+    }
+}
