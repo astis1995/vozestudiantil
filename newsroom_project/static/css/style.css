@@ -675,3 +675,28 @@ a:hover { text-decoration: none; }
     }
 }
 
+.mh-side--left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.masthead-login {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--press);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    text-decoration: none;
+}
+
+.masthead-login:hover {
+    text-decoration: underline;
+}
+
+.masthead-user {
+    font-size: 12px;
+    font-weight: 700;
+}

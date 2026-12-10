@@ -116,9 +116,17 @@
     <header class="masthead">
         <div class="wrap masthead-inner">
 
-            <div class="mh-side">
-                <span class="kicker">EDICIÓN DIGITAL</span>
-            </div>
+            <div class="mh-side mh-side--left">
+				<span class="kicker">EDICIÓN DIGITAL</span>
+
+				{% if user.is_authenticated %}
+					<span class="masthead-user">{{ user.username }}</span>
+				{% else %}
+					<a href="{% url 'login' %}" class="masthead-login">
+						Ingresar
+					</a>
+				{% endif %}
+			</div>
 
             <a href="{% url 'home' %}" class="nameplate">
                 <span class="the">Frente Nacional de Estudiantes de Secundaria</span>
@@ -126,13 +134,7 @@
                 <span class="sub">Información y análisis</span>
             </a>
 
-            <div class="mh-side">
-                {% if user.is_authenticated %}
-                    <span>{{ user.username }}</span>
-                {% else %}
-                    <a href="{% url 'login' %}">Ingresar</a>
-                {% endif %}
-            </div>
+       
 
         </div>
     </header>
@@ -185,7 +187,7 @@
     </div>
 </div>
 
-<div class="nav-backdrop"></div>
+
 
     <div class="nav-backdrop"></div>
 
