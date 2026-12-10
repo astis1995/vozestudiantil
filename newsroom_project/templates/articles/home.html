@@ -41,9 +41,18 @@
 
                 <div class="lead-foot">
                     <span class="byline">
-                        Por <strong>{{ articles.0.author.get_full_name|default:articles.0.author.username }}</strong>
+                        Por
+                        <strong>
+                            {% if articles.0.author.account_profile.public_name %}
+                                {{ articles.0.author.account_profile.public_name }}
+                            {% else %}
+                                {{ articles.0.author.username }}
+                            {% endif %}
+                        </strong>
                     </span>
+
                     <span class="dot"></span>
+
                     <span class="dateline">
                         {{ articles.0.published_at|date:"d/m/Y" }}
                     </span>
@@ -89,7 +98,14 @@
                     </h3>
 
                     <p class="byline">
-                        Por <strong>{{ article.author.get_full_name|default:article.author.username }}</strong>
+                        Por
+                        <strong>
+                            {% if article.author.account_profile.public_name %}
+                                {{ article.author.account_profile.public_name }}
+                            {% else %}
+                                {{ article.author.username }}
+                            {% endif %}
+                        </strong>
                     </p>
 
                 </article>
@@ -140,7 +156,14 @@
                     {% endif %}
 
                     <p class="byline">
-                        Por <strong>{{ article.author.get_full_name|default:article.author.username }}</strong>
+                        Por
+                        <strong>
+                            {% if article.author.account_profile.public_name %}
+                                {{ article.author.account_profile.public_name }}
+                            {% else %}
+                                {{ article.author.username }}
+                            {% endif %}
+                        </strong>
                     </p>
 
                 </article>
@@ -161,7 +184,7 @@
             <p>Aún no hay artículos publicados.</p>
 
             {% if user.is_authenticated %}
-                {% if user.profile.role == "writer" or user.profile.role == "admin" or user.is_staff %}
+                {% if user.account_profile.role == "writer" or user.account_profile.role == "admin" or user.is_staff %}
                 <a class="btn btn--press" href="{% url 'dashboard' %}">
                     Ir a la redacción
                 </a>

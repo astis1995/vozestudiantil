@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Mi perfil — Voz Estudiantil{% endblock %}
+
+{% block content %}
+
+<main class="portal">
+    <div class="portal-form">
+
+        <h1>Mi perfil de autor</h1>
+
+        <p>
+            Esta información aparecerá públicamente junto a tus artículos.
+        </p>
+
+        {% if profile.avatar %}
+            <div class="profile-preview">
+                <img
+                    src="{{ profile.avatar.url }}"
+                    alt="Avatar de {{ profile.public_name }}"
+                >
+            </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="{{ form.avatar.id_for_label }}">Avatar</label>
+                {{ form.avatar }}
+                {{ form.avatar.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ form.alias.id_for_label }}">Alias público</label>
+                {{ form.alias }}
+                {{ form.alias.errors }}
+                <small>
+                    Este nombre aparecerá como autor de tus artículos.
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ form.bio.id_for_label }}">Biografía</label>
+                {{ form.bio }}
+                {{ form.bio.errors }}
+                <small>Máximo 299 caracteres.</small>
+            </div>
+
+            <button type="submit" class="btn-news">
+                Guardar perfil
+            </button>
+
+            <a href="{% url 'dashboard' %}" class="btn-outline-news">
+                Volver a redacción
+            </a>
+        </form>
+
+    </div>
+</main>
+
+<style>
+    .profile-preview {
+        margin: 20px 0;
+    }
+
+    .profile-preview img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .portal-form small {
+        display: block;
+        color: #777;
+        margin-top: 5px;
+    }
+</style>
+
+{% endblock %}

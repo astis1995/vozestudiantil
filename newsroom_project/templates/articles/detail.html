@@ -32,18 +32,36 @@
 
         <div class="article-author">
 
-            <div class="article-author-info">
-                <span class="article-author-label">Por</span>
-                <strong>
-                    {{ article.author.get_full_name|default:article.author.username }}
-                </strong>
-            </div>
+			<div class="article-author-info">
 
-            <span class="article-date">
-                {{ article.published_at|date:"d/m/Y" }}
-            </span>
+				{% with profile=article.author.account_profile %}
 
-        </div>
+					{% if profile.avatar %}
+						<img
+							class="author-avatar"
+							src="{{ profile.avatar.url }}"
+							alt="{{ profile.public_name }}"
+						>
+					{% endif %}
+
+					<div class="author-details">
+						<span class="article-author-label">Por</span>
+						<strong>{{ profile.public_name }}</strong>
+
+						{% if profile.bio %}
+							<p class="author-bio">{{ profile.bio }}</p>
+						{% endif %}
+					</div>
+
+				{% endwith %}
+
+			</div>
+
+			<span class="article-date">
+				{{ article.published_at|date:"d/m/Y" }}
+			</span>
+
+		</div>
 
     </header>
 
@@ -273,7 +291,36 @@
         .article-hero {
             margin: 25px 0 30px;
         }
+		
     }
+	
+	.author-avatar {
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		object-fit: cover;
+		flex-shrink: 0;
+	}
+
+	.author-details {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+	}
+
+	.author-bio {
+		margin: 3px 0 0;
+		color: #777;
+		font-size: 12px;
+		line-height: 1.4;
+		max-width: 420px;
+	}
+
+	.article-author-info {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
 </style>
 
 {% endblock %}

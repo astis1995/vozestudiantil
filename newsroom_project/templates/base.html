@@ -162,6 +162,9 @@
                 {% endif %}
 
                 {% if user.is_authenticated %}
+				<li>
+					<a href="{% url 'profile_edit' %}">Mi perfil</a>
+				</li>
                     <li>
                         <form method="post" action="{% url 'logout' %}">
                             {% csrf_token %}
