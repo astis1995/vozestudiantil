@@ -45,10 +45,24 @@
                         {% endif %}
 
                         {% if not is_editor and a.author_id == user.id and not a.is_archived and a.status == "in_progress" %}
-                            <form method="post" action="{% url 'article_mark_ready' a.pk %}">
-                                {% csrf_token %}<button class="btn btn-sm btn-success">Marcar como listo</button>
-                            </form>
-                        {% endif %}
+							<form method="post" action="{% url 'article_mark_ready' a.pk %}">
+								{% csrf_token %}
+								<button class="btn btn-sm btn-success">
+									Marcar como listo
+								</button>
+							</form>
+						{% endif %}
+
+						{% if is_editor and not a.is_archived and a.status == "in_progress" %}
+							<form method="post"
+								  action="{% url 'article_mark_ready' a.pk %}"
+								  onsubmit="return confirm('¿Aprobar este artículo para publicación?')">
+								{% csrf_token %}
+								<button class="btn btn-sm btn-warning">
+									Aprobar artículo
+								</button>
+							</form>
+						{% endif %}
 
                         {% if not is_editor and a.author_id == user.id and not a.is_archived and a.status == "ready" %}
                             <form method="post" action="{% url 'article_reopen' a.pk %}">

@@ -183,16 +183,37 @@ def article_edit(request, pk):
 @require_POST
 def article_mark_ready(request, pk):
     article = get_object_or_404(Article, pk=pk)
-    if is_editor(request.user) or article.author_id != request.user.id:
-        messages.error(request, "Solo el escritor propietario puede enviar este artículo a revisión.")
-    elif article.is_archived:
-        messages.error(request, "Restaura el artículo antes de enviarlo a revisión.")
+
+    if article.is_archived:
+        messages.error(request, "Restaura el artículo antes de marcarlo como listo.")
+
     elif article.status == "published":
         messages.error(request, "El artículo ya está publicado.")
-    else:
+
+    elif is_editor(request.user):
+        # El editor puede aprobar artículos de cualquier escritor.
         article.status = "ready"
         article.save(update_fields=["status", "updated_at"])
-        messages.success(request, "Artículo enviado a revisión editorial.")
+        messages.success(
+            request,
+            "Artículo aprobado. Ahora puedes publicarlo."
+        )
+
+    elif article.author_id == request.user.id:
+        # El escritor solo puede enviar sus propios artículos.
+        article.status = "ready"
+        article.save(update_fields=["status", "updated_at"])
+        messages.success(
+            request,
+            "Artículo enviado a revisión editorial."
+        )
+
+    else:
+        messages.error(
+            request,
+            "No tienes permisos para modificar este artículo."
+        )
+
     return redirect("dashboard")
 
 
