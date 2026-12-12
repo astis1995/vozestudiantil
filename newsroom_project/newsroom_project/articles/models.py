@@ -1,6 +1,14 @@
 from django.conf import settings
 from django.db import models
 from django.utils.text import slugify
+from pathlib import Path
+
+
+def article_ad_upload_to(instance, filename):
+    """Store each article advertisement in its own ID-based directory."""
+    if not instance.pk:
+        raise ValueError("El artículo debe guardarse antes de cargar su publicidad.")
+    return f"ads/articles/{instance.pk}/{Path(filename).name}"
 
 
 class Article(models.Model):
@@ -20,7 +28,7 @@ class Article(models.Model):
     subtitle = models.CharField("Bajada", max_length=320, blank=True)
     category = models.CharField("Sección", max_length=30, choices=CATEGORY_CHOICES, default="Nacional")
     cover = models.ImageField("Imagen de portada", upload_to="covers/", blank=True, null=True)
-    ad_image = models.ImageField("Imagen publicitaria", upload_to="ads/articles/", blank=True, null=True)
+    ad_image = models.ImageField("Imagen publicitaria", upload_to=article_ad_upload_to, blank=True, null=True)
     ad_url = models.CharField(
         "Enlace del anuncio (URL o slug interno)", max_length=500, blank=True,
         help_text="Opcional. Ejemplos: https://sitio.com o donaciones",

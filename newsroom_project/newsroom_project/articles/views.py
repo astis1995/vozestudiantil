@@ -137,7 +137,16 @@ def article_create(request):
                 article.author = request.user
                 article.status = "in_progress"
                 article.is_featured = False
+
+                # The article needs a primary key before its ad image can be
+                # stored under ads/articles/<article_id>/.
+                uploaded_ad = form.cleaned_data.get("ad_image")
+                if uploaded_ad:
+                    article.ad_image = None
                 article.save()
+                if uploaded_ad:
+                    article.ad_image = uploaded_ad
+                    article.save(update_fields=["ad_image"])
                 form.save_m2m()
                 messages.success(request, "Artículo guardado. Puedes continuar editándolo o marcarlo como listo.")
                 return redirect("dashboard")
@@ -183,37 +192,16 @@ def article_edit(request, pk):
 @require_POST
 def article_mark_ready(request, pk):
     article = get_object_or_404(Article, pk=pk)
-
-    if article.is_archived:
-        messages.error(request, "Restaura el artículo antes de marcarlo como listo.")
-
+    if is_editor(request.user) or article.author_id != request.user.id:
+        messages.error(request, "Solo el escritor propietario puede enviar este artículo a revisión.")
+    elif article.is_archived:
+        messages.error(request, "Restaura el artículo antes de enviarlo a revisión.")
     elif article.status == "published":
         messages.error(request, "El artículo ya está publicado.")
-
-    elif is_editor(request.user):
-        # El editor puede aprobar artículos de cualquier escritor.
-        article.status = "ready"
-        article.save(update_fields=["status", "updated_at"])
-        messages.success(
-            request,
-            "Artículo aprobado. Ahora puedes publicarlo."
-        )
-
-    elif article.author_id == request.user.id:
-        # El escritor solo puede enviar sus propios artículos.
-        article.status = "ready"
-        article.save(update_fields=["status", "updated_at"])
-        messages.success(
-            request,
-            "Artículo enviado a revisión editorial."
-        )
-
     else:
-        messages.error(
-            request,
-            "No tienes permisos para modificar este artículo."
-        )
-
+        article.status = "ready"
+        article.save(update_fields=["status", "updated_at"])
+        messages.success(request, "Artículo enviado a revisión editorial.")
     return redirect("dashboard")
 
 
@@ -255,15 +243,15 @@ def article_publish(request, pk):
 @require_POST
 def article_archive(request, pk):
     article = get_object_or_404(Article, pk=pk)
-    if not can_manage_article(request.user, article):
+    # Editors/admins manage the publication lifecycle for every article;
+    # writers may archive only their own work.
+    if not (is_editor(request.user) or article.author_id == request.user.id):
         messages.error(request, "No puedes archivar artículos de otros escritores.")
-    elif get_user_role(request.user) == "editor" and article.author_id != request.user.id:
-        messages.error(request, "El editor no puede archivar artículos de los escritores.")
     else:
         article.is_archived = True
         article.is_featured = False
         article.save(update_fields=["is_archived", "is_featured", "updated_at"])
-        messages.success(request, "Artículo archivado.")
+        messages.success(request, "Artículo archivado. Ya no aparece en el sitio público.")
     return redirect("dashboard")
 
 
@@ -271,10 +259,8 @@ def article_archive(request, pk):
 @require_POST
 def article_unarchive(request, pk):
     article = get_object_or_404(Article, pk=pk)
-    if not can_manage_article(request.user, article):
+    if not (is_editor(request.user) or article.author_id == request.user.id):
         messages.error(request, "No puedes restaurar artículos de otros escritores.")
-    elif get_user_role(request.user) == "editor" and article.author_id != request.user.id:
-        messages.error(request, "El editor no puede restaurar artículos de los escritores.")
     else:
         article.is_archived = False
         article.save(update_fields=["is_archived", "updated_at"])

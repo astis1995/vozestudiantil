@@ -45,24 +45,10 @@
                         {% endif %}
 
                         {% if not is_editor and a.author_id == user.id and not a.is_archived and a.status == "in_progress" %}
-							<form method="post" action="{% url 'article_mark_ready' a.pk %}">
-								{% csrf_token %}
-								<button class="btn btn-sm btn-success">
-									Marcar como listo
-								</button>
-							</form>
-						{% endif %}
-
-						{% if is_editor and not a.is_archived and a.status == "in_progress" %}
-							<form method="post"
-								  action="{% url 'article_mark_ready' a.pk %}"
-								  onsubmit="return confirm('¿Aprobar este artículo para publicación?')">
-								{% csrf_token %}
-								<button class="btn btn-sm btn-warning">
-									Aprobar artículo
-								</button>
-							</form>
-						{% endif %}
+                            <form method="post" action="{% url 'article_mark_ready' a.pk %}">
+                                {% csrf_token %}<button class="btn btn-sm btn-success">Marcar como listo</button>
+                            </form>
+                        {% endif %}
 
                         {% if not is_editor and a.author_id == user.id and not a.is_archived and a.status == "ready" %}
                             <form method="post" action="{% url 'article_reopen' a.pk %}">
@@ -80,22 +66,21 @@
                             <a href="{% url 'article_detail' a.slug %}" class="btn btn-sm btn-outline-secondary">Ver publicado</a>
                         {% endif %}
 
-                        {% if not is_editor and a.author_id == user.id and not a.is_archived %}
-                            <form method="post" action="{% url 'article_archive' a.pk %}" onsubmit="return confirm('¿Archivar este artículo?')">
-                                {% csrf_token %}<button class="btn btn-sm btn-warning">Archivar</button>
-                            </form>
-                        {% elif not is_editor and a.author_id == user.id and a.is_archived %}
-                            <form method="post" action="{% url 'article_unarchive' a.pk %}">
-                                {% csrf_token %}<button class="btn btn-sm btn-outline-success">Restaurar</button>
-                            </form>
-                        {% endif %}
-
-                        {% if user_role == "admin" or user.is_staff %}
-                            {% if a.is_archived %}
-                                <form method="post" action="{% url 'article_unarchive' a.pk %}">
+                        {% if not a.is_archived %}
+                            {% if is_editor or a.author_id == user.id %}
+                                <form method="post" action="{% url 'article_archive' a.pk %}" onsubmit="return confirm('¿Archivar este artículo? Dejará de aparecer públicamente.')">
+                                    {% csrf_token %}<button class="btn btn-sm btn-warning">Archivar</button>
+                                </form>
+                            {% endif %}
+                        {% else %}
+                            {% if is_editor or a.author_id == user.id %}
+                                <form method="post" action="{% url 'article_unarchive' a.pk %}" onsubmit="return confirm('¿Restaurar este artículo?')">
                                     {% csrf_token %}<button class="btn btn-sm btn-outline-success">Restaurar</button>
                                 </form>
                             {% endif %}
+                        {% endif %}
+
+                        {% if user_role == "admin" or user.is_staff %}
                             <form method="post" action="{% url 'article_delete' a.pk %}" onsubmit="return confirm('¿Eliminar permanentemente este artículo?')">
                                 {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Eliminar</button>
                             </form>
