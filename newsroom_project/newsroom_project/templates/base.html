@@ -144,6 +144,9 @@
                     <li>
                         <a href="{% url 'home' %}">Portada</a>
                     </li>
+                    <li>
+                        <a href="{% url 'donation_page' %}">Donaciones</a>
+                    </li>
 
                     {% if user.is_authenticated %}
                         {% if user.account_profile.role == "writer" or user.account_profile.role == "editor" or user.account_profile.role == "admin" or user.is_staff %}

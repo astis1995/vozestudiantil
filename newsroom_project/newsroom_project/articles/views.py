@@ -1,12 +1,17 @@
+import re
+
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .forms import ArticleForm
-from .models import Article
+from .forms import ArticleForm, DonationPageForm
+from .models import Article, DonationPage
 from .permissions import writer_required, get_user_role
+from django.core.exceptions import ValidationError
+from django.core.validators import URLValidator
 
 
 def is_editor(user):
@@ -45,6 +50,25 @@ def home(request):
 ARTICLE_AD_MIN_CHARACTERS = 1200
 
 
+def normalize_ad_url(value):
+    """Allow safe http(s) URLs, root-relative paths, or internal slugs."""
+    value = (value or "").strip()
+    if not value:
+        return "", False
+    if value.startswith(("https://", "http://")):
+        URLValidator(schemes=["http", "https"])(value)
+        return value, True
+    if value.startswith("//") or "\\" in value or ".." in value:
+        raise ValidationError("Usa una URL http(s), una ruta interna o un slug válido.")
+    if value.startswith("/"):
+        if not re.fullmatch(r"/[A-Za-z0-9_/-]*", value):
+            raise ValidationError("La ruta interna contiene caracteres no permitidos.")
+        return value, False
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", value):
+        raise ValidationError("El slug interno solo puede contener letras, números, guiones y guiones bajos.")
+    return f"/{value}/", False
+
+
 def split_article_for_ad(body, threshold=ARTICLE_AD_MIN_CHARACTERS):
     """
     Split the article after the first full stop at or beyond the threshold.
@@ -71,11 +95,14 @@ def article_detail(request, slug):
         slug=slug, status="published", is_archived=False,
     )
     body_before_ad, body_after_ad = split_article_for_ad(article.body)
+    ad_url, ad_url_external = normalize_ad_url(article.ad_url)
 
     return render(request, "articles/detail.html", {
         "article": article,
         "body_before_ad": body_before_ad,
         "body_after_ad": body_after_ad,
+        "ad_url": ad_url,
+        "ad_url_external": ad_url_external,
     })
 
 
@@ -101,14 +128,19 @@ def article_create(request):
     if request.method == "POST":
         form = ArticleForm(request.POST, request.FILES)
         if form.is_valid():
-            article = form.save(commit=False)
-            article.author = request.user
-            article.status = "in_progress"
-            article.is_featured = False
-            article.save()
-            form.save_m2m()
-            messages.success(request, "Artículo guardado. Puedes continuar editándolo o marcarlo como listo.")
-            return redirect("dashboard")
+            try:
+                normalize_ad_url(form.cleaned_data.get("ad_url"))
+            except ValidationError as exc:
+                form.add_error("ad_url", exc)
+            if not form.errors:
+                article = form.save(commit=False)
+                article.author = request.user
+                article.status = "in_progress"
+                article.is_featured = False
+                article.save()
+                form.save_m2m()
+                messages.success(request, "Artículo guardado. Puedes continuar editándolo o marcarlo como listo.")
+                return redirect("dashboard")
     else:
         form = ArticleForm()
     return render(request, "articles/editor.html", {"form": form, "heading": "Nuevo artículo"})
@@ -132,9 +164,14 @@ def article_edit(request, pk):
     if request.method == "POST":
         form = ArticleForm(request.POST, request.FILES, instance=article)
         if form.is_valid():
-            save_article_with_featured(form)
-            messages.success(request, "Cambios guardados.")
-            return redirect("dashboard")
+            try:
+                normalize_ad_url(form.cleaned_data.get("ad_url"))
+            except ValidationError as exc:
+                form.add_error("ad_url", exc)
+            if not form.errors:
+                save_article_with_featured(form)
+                messages.success(request, "Cambios guardados.")
+                return redirect("dashboard")
     else:
         form = ArticleForm(instance=article)
     return render(request, "articles/editor.html", {
@@ -234,3 +271,27 @@ def article_delete(request, pk):
         article.delete()
         messages.success(request, "Artículo eliminado permanentemente.")
     return redirect("dashboard")
+
+
+@login_required
+def donation_page_edit(request):
+    if not (is_editor(request.user) or is_admin(request.user)):
+        messages.error(request, "Solo editores y administradores pueden modificar la página de donaciones.")
+        return redirect("home")
+    page, _ = DonationPage.objects.get_or_create(pk=1)
+    if request.method == "POST":
+        form = DonationPageForm(request.POST, instance=page)
+        if form.is_valid():
+            page = form.save(commit=False)
+            page.updated_by = request.user
+            page.save()
+            messages.success(request, "La página de donaciones fue actualizada.")
+            return redirect("donation_page")
+    else:
+        form = DonationPageForm(instance=page)
+    return render(request, "articles/donation_page_edit.html", {"form": form, "page": page})
+
+
+def donation_page(request):
+    page, _ = DonationPage.objects.get_or_create(pk=1)
+    return render(request, "articles/donation_page.html", {"page": page})

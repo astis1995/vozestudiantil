@@ -31,3 +31,16 @@ Los escritores crean artículos, los guardan como borradores y los publican desd
 
 ## Antes de producción
 Configura una `SECRET_KEY` segura, `DEBUG = False`, `ALLOWED_HOSTS`, HTTPS y almacenamiento persistente para `media/`. La base SQLite incluida es para desarrollo inicial.
+
+
+## Publicidad en artículos y página de donaciones
+
+Después de actualizar el código, ejecutar:
+
+```bash
+python manage.py migrate
+```
+
+En el formulario de cada artículo se puede subir una imagen publicitaria opcional y agregar un enlace externo (`https://...`) o un slug interno (`donaciones`). Si no se proporciona enlace, la imagen no será clickeable. La imagen se muestra después del umbral configurado en `ARTICLE_AD_MIN_CHARACTERS` (por defecto 1200 caracteres), al final de la oración siguiente; si el texto es corto, se muestra al final.
+
+La página pública `/donaciones/` es editable por editores y administradores desde Redacción → Editar página de donaciones.

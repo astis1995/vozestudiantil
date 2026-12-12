@@ -184,7 +184,7 @@
             <p>Aún no hay artículos publicados.</p>
 
             {% if user.is_authenticated %}
-                {% if user.account_profile.role == "writer" or user.account_profile.role == "admin" or user.is_staff %}
+                {% if user.account_profile.role == "writer" or user.account_profile.role == "editor" or user.account_profile.role == "admin" or user.is_staff %}
                 <a class="btn btn--press" href="{% url 'dashboard' %}">
                     Ir a la redacción
                 </a>

@@ -4,7 +4,11 @@ from django.utils.text import slugify
 
 
 class Article(models.Model):
-    STATUS_CHOICES = [("draft", "Borrador"), ("published", "Publicado")]
+    STATUS_CHOICES = [
+        ("in_progress", "En proceso"),
+        ("ready", "Listo para revisión"),
+        ("published", "Publicado"),
+    ]
     CATEGORY_CHOICES = [
         ("Nacional", "Nacional"), ("Internacional", "Internacional"),
         ("Política", "Política"), ("Economía", "Economía"),
@@ -18,21 +22,16 @@ class Article(models.Model):
     cover = models.ImageField("Imagen de portada", upload_to="covers/", blank=True, null=True)
     body = models.TextField("Contenido", help_text="Escribe el texto del artículo. Separa los párrafos con una línea en blanco.")
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="articles")
-    status = models.CharField(max_length=12, choices=STATUS_CHOICES, default="draft")
+    status = models.CharField(max_length=12, choices=STATUS_CHOICES, default="in_progress")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     published_at = models.DateTimeField(blank=True, null=True)
-    is_featured = models.BooleanField(
-        "Mostrar en portada",
-        default=False,
-    )
+    is_featured = models.BooleanField("Mostrar en portada", default=False)
+    is_archived = models.BooleanField("Artículo archivado", default=False)
 
-    is_archived = models.BooleanField(
-        "Artículo archivado",
-        default=False,
-    )
     class Meta:
         ordering = ["-published_at", "-created_at"]
+
     def save(self, *args, **kwargs):
         if not self.slug:
             base = slugify(self.title)[:220] or "articulo"
@@ -41,5 +40,6 @@ class Article(models.Model):
                 candidate, n = f"{base}-{n}", n + 1
             self.slug = candidate
         super().save(*args, **kwargs)
+
     def __str__(self):
         return self.title

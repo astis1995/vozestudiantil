@@ -82,7 +82,20 @@
     <div class="article-layout">
 
         <article class="article-copy" data-article-body>
-            {{ article.body|linebreaks }}
+            {{ body_before_ad|linebreaks }}
+
+            <!-- IN-ARTICLE ADVERTISEMENT SLOT -->
+            <aside class="article-ad" aria-label="Espacio publicitario">
+                <span class="article-ad-label">PUBLICIDAD</span>
+                <div class="article-ad-content">
+                    <span>Espacio publicitario</span>
+                    <small>Contenido del anuncio</small>
+                </div>
+            </aside>
+
+            {% if body_after_ad %}
+                {{ body_after_ad|linebreaks }}
+            {% endif %}
         </article>
 
     </div>
@@ -232,6 +245,46 @@
 
     .article-copy p {
         margin-bottom: 1.5em;
+    }
+
+    /* Advertisement slot */
+    .article-ad {
+        box-sizing: border-box;
+        width: 100%;
+        margin: 38px 0;
+        padding: 18px;
+        border: 1px solid #d8d8d8;
+        background: #f7f7f7;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        line-height: 1.4;
+    }
+
+    .article-ad-label {
+        display: block;
+        margin-bottom: 12px;
+        color: #777;
+        font-family: var(--mono, monospace);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .16em;
+    }
+
+    .article-ad-content {
+        display: flex;
+        min-height: 110px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #555;
+        background: #ededed;
+        font-size: 15px;
+    }
+
+    .article-ad-content small {
+        color: #888;
+        font-size: 11px;
     }
 
     .article-copy p:first-child::first-letter {

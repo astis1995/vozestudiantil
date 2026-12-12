@@ -12,7 +12,6 @@ class ArticleForm(forms.ModelForm):
             "category",
             "cover",
             "body",
-            "is_featured",
         ]
 
         widgets = {
@@ -39,19 +38,4 @@ class ArticleForm(forms.ModelForm):
                 "rows": 18,
                 "placeholder": "Escribe aquí el artículo. Separa cada párrafo con una línea en blanco.",
             }),
-
-            "is_featured": forms.CheckboxInput(attrs={
-                "class": "form-check-input",
-            }),
-        }
-
-        labels = {
-            "is_featured": "Seleccionar como artículo de portada",
-        }
-
-        help_texts = {
-            "is_featured": (
-                "Al seleccionar esta opción, el artículo anterior "
-                "de portada será reemplazado."
-            ),
         }

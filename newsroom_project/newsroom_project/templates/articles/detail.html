@@ -84,14 +84,18 @@
         <article class="article-copy" data-article-body>
             {{ body_before_ad|linebreaks }}
 
-            <!-- IN-ARTICLE ADVERTISEMENT SLOT -->
-            <aside class="article-ad" aria-label="Espacio publicitario">
-                <span class="article-ad-label">PUBLICIDAD</span>
-                <div class="article-ad-content">
-                    <span>Espacio publicitario</span>
-                    <small>Contenido del anuncio</small>
-                </div>
-            </aside>
+            {% if article.ad_image %}
+                <aside class="article-ad" aria-label="Publicidad">
+                    <span class="article-ad-label">PUBLICIDAD</span>
+                    {% if ad_url %}
+                        <a href="{{ ad_url }}" {% if ad_url_external %}target="_blank" rel="noopener noreferrer"{% endif %} aria-label="Abrir anuncio">
+                            <img src="{{ article.ad_image.url }}" alt="Publicidad relacionada con {{ article.title }}">
+                        </a>
+                    {% else %}
+                        <img src="{{ article.ad_image.url }}" alt="Publicidad relacionada con {{ article.title }}">
+                    {% endif %}
+                </aside>
+            {% endif %}
 
             {% if body_after_ad %}
                 {{ body_after_ad|linebreaks }}
@@ -282,9 +286,18 @@
         font-size: 15px;
     }
 
-    .article-ad-content small {
-        color: #888;
-        font-size: 11px;
+    .article-ad img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 420px;
+        object-fit: contain;
+        margin: 0 auto;
+    }
+
+    .article-ad a {
+        display: block;
+        text-decoration: none;
     }
 
     .article-copy p:first-child::first-letter {

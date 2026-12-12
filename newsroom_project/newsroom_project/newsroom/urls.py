@@ -9,6 +9,8 @@ urlpatterns = [
     path("accounts/", include("accounts.urls")),
     path("", views.home, name="home"),
     path("articulo/<slug:slug>/", views.article_detail, name="article_detail"),
+    path("donaciones/", views.donation_page, name="donation_page"),
+    path("redaccion/donaciones/", views.donation_page_edit, name="donation_page_edit"),
     path("redaccion/", views.dashboard, name="dashboard"),
     path("redaccion/nuevo/", views.article_create, name="article_create"),
     path("redaccion/<int:pk>/editar/", views.article_edit, name="article_edit"),

@@ -7,6 +7,12 @@
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.non_field_errors }}
+        {% if article and article.ad_image %}
+            <div class="mb-3">
+                <p><strong>Publicidad actual</strong></p>
+                <img src="{{ article.ad_image.url }}" alt="Publicidad actual" style="max-width:100%;max-height:180px;object-fit:contain;">
+            </div>
+        {% endif %}
         {% for field in form %}
             <div>
                 <label for="{{ field.id_for_label }}">{{ field.label }}</label>
@@ -21,5 +27,6 @@
         </p>
     </form>
     <p class="portal-meta">Al guardar, el artículo queda en estado «En proceso». Cuando termines, márcalo como listo desde el panel de redacción para enviarlo al editor.</p>
+    <p class="portal-meta">La publicidad es opcional. Puedes subir una imagen y, si deseas que sea clickeable, indicar una URL externa o un slug interno como <code>donaciones</code>. Si dejas el enlace vacío, la imagen se mostrará sin vínculo.</p>
 </main>
 {% endblock %}

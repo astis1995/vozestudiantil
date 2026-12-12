@@ -9,6 +9,7 @@
     <p><a class="btn-news" href="{% url 'article_create' %}">+ Crear artículo</a></p>
     {% else %}
     <p class="portal-meta">Revisa los artículos marcados como listos y publícalos cuando estén aprobados.</p>
+    <p><a class="btn-outline-news" href="{% url 'donation_page_edit' %}">Editar página de donaciones</a></p>
     {% endif %}
 
     <div class="table-responsive">
