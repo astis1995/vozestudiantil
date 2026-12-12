@@ -17,6 +17,7 @@ urlpatterns = [
     path("redaccion/<int:pk>/listo/", views.article_mark_ready, name="article_mark_ready"),
     path("redaccion/<int:pk>/reabrir/", views.article_reopen, name="article_reopen"),
     path("redaccion/<int:pk>/publicar/", views.article_publish, name="article_publish"),
+    path("redaccion/<int:pk>/portada/", views.article_set_featured, name="article_set_featured"),
     path("redaccion/<int:pk>/eliminar/", views.article_delete, name="article_delete"),
     path("redaccion/<int:pk>/archivar/", views.article_archive, name="article_archive"),
     path("redaccion/<int:pk>/restaurar/", views.article_unarchive, name="article_unarchive"),

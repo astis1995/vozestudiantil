@@ -114,6 +114,22 @@
                                 </a>
                             {% endif %}
 
+                            {% if is_editor and a.status == "published" and not a.is_archived %}
+                                <form method="post"
+                                      action="{% url 'article_set_featured' a.pk %}"
+                                      onsubmit="return confirm('{% if a.is_featured %}¿Quitar este artículo de la portada?{% else %}¿Colocar este artículo en la portada? El artículo destacado actual será reemplazado.{% endif %}')">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="btn btn-sm {% if a.is_featured %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                                        {% if a.is_featured %}
+                                            Quitar de portada
+                                        {% else %}
+                                            Poner en portada
+                                        {% endif %}
+                                    </button>
+                                </form>
+                            {% endif %}
+
                             {# Editors/admins can archive any article; writers only their own. #}
                             {% if is_editor or a.author_id == user.id %}
                                 {% if not a.is_archived %}

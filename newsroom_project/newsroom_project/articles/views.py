@@ -41,12 +41,21 @@ def save_article_with_featured(form):
 
 
 def home(request):
-    articles = (
+    published = (
         Article.objects.filter(status="published", is_archived=False)
         .select_related("author", "author__account_profile")
-        .order_by("-is_featured", "-published_at", "-created_at")
     )
-    return render(request, "articles/home.html", {"articles": articles})
+    featured_article = published.filter(is_featured=True).first()
+    articles = published.exclude(is_featured=True).order_by("-published_at", "-created_at")
+
+    return render(
+        request,
+        "articles/home.html",
+        {
+            "featured_article": featured_article,
+            "articles": articles,
+        },
+    )
 
 
 # Number of article-body characters to display before the in-article ad.
@@ -370,6 +379,55 @@ def article_delete(request, pk):
     else:
         article.delete()
         messages.success(request, "Artículo eliminado permanentemente.")
+
+    return redirect("dashboard")
+
+
+@writer_required
+@require_POST
+def article_set_featured(request, pk):
+    """
+    Select or remove the newspaper's single featured article.
+    Only editors/admins can change the selection. Only published,
+    non-archived articles can be featured.
+    """
+    if not is_editor(request.user):
+        messages.error(
+            request,
+            "Solo un editor o administrador puede gestionar la portada.",
+        )
+        return redirect("dashboard")
+
+    article = get_object_or_404(Article, pk=pk)
+
+    if article.is_archived:
+        messages.error(request, "No puedes destacar un artículo archivado.")
+        return redirect("dashboard")
+
+    if article.status != "published":
+        messages.error(
+            request,
+            "Solo puedes colocar en portada un artículo publicado.",
+        )
+        return redirect("dashboard")
+
+    if article.is_featured:
+        article.is_featured = False
+        article.save(update_fields=["is_featured", "updated_at"])
+        messages.success(request, "El artículo fue retirado de la portada.")
+    else:
+        # Clear the previous selection and set the new one in one transaction.
+        # This keeps the newspaper with at most one featured article.
+        with transaction.atomic():
+            Article.objects.filter(is_featured=True).update(is_featured=False)
+            Article.objects.filter(pk=article.pk).update(
+                is_featured=True,
+                updated_at=timezone.now(),
+            )
+        messages.success(
+            request,
+            "Artículo seleccionado como noticia principal de la portada.",
+        )
 
     return redirect("dashboard")
 

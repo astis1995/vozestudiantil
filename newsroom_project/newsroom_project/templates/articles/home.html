@@ -1,102 +1,79 @@
-
 {% extends "base.html" %}
 
 {% block title %}Voz Estudiantil — Portada{% endblock %}
 
 {% block content %}
-
 <main id="main">
 
-    {% if articles %}
-
+    {% if featured_article %}
     <section class="frontpage wrap" id="frontpage">
-
-        <div class="fp-grid {% if articles|length == 1 %}fp-grid--single{% else %}fp-grid--two{% endif %}">
-
-            <!-- NOTICIA PRINCIPAL -->
+        <div class="fp-grid {% if articles|length == 0 %}fp-grid--single{% else %}fp-grid--two{% endif %}">
             <article class="lead" data-reveal>
-
-                {% if articles.0.cover %}
+                {% if featured_article.cover %}
                 <a class="frame frame--3x2"
-                   href="{% url 'article_detail' articles.0.slug %}">
-                    <img src="{{ articles.0.cover.url }}"
-                         alt="{{ articles.0.title }}">
+                   href="{% url 'article_detail' featured_article.slug %}">
+                    <img src="{{ featured_article.cover.url }}"
+                         alt="{{ featured_article.title }}">
                 </a>
                 {% endif %}
 
                 <span class="kicker">
-                    <span class="tag tag--solid">{{ articles.0.category }}</span>
+                    <span class="tag tag--solid">{{ featured_article.category }}</span>
                     En portada
                 </span>
 
                 <h1 class="lead-title">
-                    <a href="{% url 'article_detail' articles.0.slug %}">
-                        {{ articles.0.title }}
+                    <a href="{% url 'article_detail' featured_article.slug %}">
+                        {{ featured_article.title }}
                     </a>
                 </h1>
 
-                {% if articles.0.subtitle %}
-                <p class="lead-dek">{{ articles.0.subtitle }}</p>
+                {% if featured_article.subtitle %}
+                <p class="lead-dek">{{ featured_article.subtitle }}</p>
                 {% endif %}
 
                 <div class="lead-foot">
                     <span class="byline">
                         Por
                         <strong>
-                            {% if articles.0.author.account_profile.public_name %}
-                                {{ articles.0.author.account_profile.public_name }}
+                            {% if featured_article.author.account_profile.public_name %}
+                                {{ featured_article.author.account_profile.public_name }}
                             {% else %}
-                                {{ articles.0.author.username }}
+                                {{ featured_article.author.username }}
                             {% endif %}
                         </strong>
                     </span>
-
                     <span class="dot"></span>
-
-                    <span class="dateline">
-                        {{ articles.0.published_at|date:"d/m/Y" }}
-                    </span>
+                    <span class="dateline">{{ featured_article.published_at|date:"d/m/Y" }}</span>
                 </div>
 
-                {% if articles|length == 1 %}
+                {% if not articles %}
                 <div class="single-story-link">
                     <a class="btn btn--press"
-                       href="{% url 'article_detail' articles.0.slug %}">
+                       href="{% url 'article_detail' featured_article.slug %}">
                         Leer noticia completa
                     </a>
                 </div>
                 {% endif %}
-
             </article>
 
-            <!-- NOTICIAS SECUNDARIAS -->
-            {% if articles|length > 1 %}
+            {% if articles %}
             <aside class="rail">
-
                 <div class="rail-head">Más noticias</div>
-
-                {% for article in articles|slice:"1:4" %}
+                {% for article in articles|slice:":3" %}
                 <article class="sstory" data-reveal>
-
                     {% if article.cover %}
                     <a class="frame frame--16x9"
                        href="{% url 'article_detail' article.slug %}">
-                        <img src="{{ article.cover.url }}"
-                             alt="{{ article.title }}">
+                        <img src="{{ article.cover.url }}" alt="{{ article.title }}">
                     </a>
                     {% endif %}
-
-                    <span class="kicker kicker--ink">
-                        {{ article.category }}
-                    </span>
-
+                    <span class="kicker kicker--ink">{{ article.category }}</span>
                     <h3>
-                        <a class="hl"
-                           href="{% url 'article_detail' article.slug %}">
+                        <a class="hl" href="{% url 'article_detail' article.slug %}">
                             {{ article.title }}
                         </a>
                     </h3>
-
                     <p class="byline">
                         Por
                         <strong>
@@ -107,82 +84,30 @@
                             {% endif %}
                         </strong>
                     </p>
-
                 </article>
                 {% endfor %}
-
             </aside>
             {% endif %}
-
         </div>
     </section>
 
-    <!-- RESTO DE NOTICIAS -->
-    {% if articles|length > 4 %}
-    <section class="section band" id="top-stories">
-        <div class="wrap">
-
-            <div class="sec-head">
-                <h2>Últimas noticias</h2>
-                <span class="rule"></span>
-            </div>
-
-            <div class="story-grid">
-                {% for article in articles|slice:"4:" %}
-                <article class="story-card" data-reveal>
-
-                    {% if article.cover %}
-                    <a class="frame frame--16x9"
-                       href="{% url 'article_detail' article.slug %}">
-                        <img src="{{ article.cover.url }}"
-                             alt="{{ article.title }}">
-                    </a>
-                    {% endif %}
-
-                    <div class="meta">
-                        <span class="tag tag--ink">{{ article.category }}</span>
-                        <span class="dateline">{{ article.published_at|date:"d/m/Y" }}</span>
-                    </div>
-
-                    <h3>
-                        <a class="hl"
-                           href="{% url 'article_detail' article.slug %}">
-                            {{ article.title }}
-                        </a>
-                    </h3>
-
-                    {% if article.subtitle %}
-                    <p>{{ article.subtitle }}</p>
-                    {% endif %}
-
-                    <p class="byline">
-                        Por
-                        <strong>
-                            {% if article.author.account_profile.public_name %}
-                                {{ article.author.account_profile.public_name }}
-                            {% else %}
-                                {{ article.author.username }}
-                            {% endif %}
-                        </strong>
-                    </p>
-
-                </article>
-                {% endfor %}
-            </div>
-
+    {% elif articles %}
+    <section class="frontpage wrap" id="frontpage">
+        <div class="sec-head">
+            <h1>Últimas noticias</h1>
+            <span class="rule"></span>
         </div>
+        <p class="portal-meta">
+            Aún no hay un artículo seleccionado para la portada.
+        </p>
     </section>
-    {% endif %}
-
     {% else %}
-
     <section class="frontpage wrap">
         <div class="empty-frontpage">
             <span class="kicker">Voz Estudiantil</span>
             <h1>Las noticias, explicadas.</h1>
             <p>Información, reportajes y análisis.</p>
             <p>Aún no hay artículos publicados.</p>
-
             {% if user.is_authenticated %}
                 {% if user.account_profile.role == "writer" or user.account_profile.role == "editor" or user.account_profile.role == "admin" or user.is_staff %}
                 <a class="btn btn--press" href="{% url 'dashboard' %}">
@@ -192,9 +117,50 @@
             {% endif %}
         </div>
     </section>
-
     {% endif %}
 
-</main>
+    {% if articles %}
+    <section class="section band" id="top-stories">
+        <div class="wrap">
+            <div class="sec-head">
+                <h2>{% if featured_article %}Últimas noticias{% else %}Noticias publicadas{% endif %}</h2>
+                <span class="rule"></span>
+            </div>
 
+            <div class="story-grid">
+                {% for article in articles %}
+                <article class="story-card" data-reveal>
+                    {% if article.cover %}
+                    <a class="frame frame--16x9"
+                       href="{% url 'article_detail' article.slug %}">
+                        <img src="{{ article.cover.url }}" alt="{{ article.title }}">
+                    </a>
+                    {% endif %}
+                    <div class="meta">
+                        <span class="tag tag--ink">{{ article.category }}</span>
+                        <span class="dateline">{{ article.published_at|date:"d/m/Y" }}</span>
+                    </div>
+                    <h3>
+                        <a class="hl" href="{% url 'article_detail' article.slug %}">
+                            {{ article.title }}
+                        </a>
+                    </h3>
+                    {% if article.subtitle %}<p>{{ article.subtitle }}</p>{% endif %}
+                    <p class="byline">
+                        Por
+                        <strong>
+                            {% if article.author.account_profile.public_name %}
+                                {{ article.author.account_profile.public_name }}
+                            {% else %}
+                                {{ article.author.username }}
+                            {% endif %}
+                        </strong>
+                    </p>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+</main>
 {% endblock %}
