@@ -1,0 +1,252 @@
+ACTUALIDAD FNES Paquete de 5 noticias de ejemplo para probar el editor
+======================================================
+
+INSTRUCCIONES
+
+Cada noticia está separada y contiene los campos que aparecen en el
+formulario: - Título - Bajada - Sección - Imagen de portada (sugerencia
+de búsqueda; no es un archivo incluido) - Contenido
+
+IMPORTANTE: Son textos ficticios de demostración, creados para probar la
+publicación, el diseño y la presentación de artículos. No deben
+presentarse como hechos reales.
+
+====================================================== NOTICIA 1
+======================================================
+
+TÍTULO Municipios exploran nuevas medidas para reducir los residuos
+enviados a rellenos sanitarios
+
+BAJADA Gobiernos locales analizan programas de separación, compostaje y
+recuperación de materiales para disminuir la cantidad de desechos que
+requieren disposición final.
+
+SECCIÓN Nacional
+
+IMAGEN DE PORTADA SUGERIDA Contenedores diferenciados para reciclaje en
+un espacio público de Costa Rica.
+
+CONTENIDO La gestión de los residuos sólidos representa uno de los
+desafíos cotidianos para los gobiernos locales. El crecimiento de las
+zonas urbanas, los cambios en los hábitos de consumo y las limitaciones
+de infraestructura obligan a revisar cómo se recolectan, clasifican y
+aprovechan los materiales descartados.
+
+Entre las medidas que pueden formar parte de una estrategia municipal se
+encuentran la instalación de puntos de recepción diferenciada, las
+campañas de educación ambiental y el fortalecimiento de los programas de
+compostaje. Estas iniciativas buscan recuperar materiales que todavía
+pueden tener valor y reducir la cantidad de residuos que termina en los
+sitios de disposición final.
+
+La separación en los hogares y comercios es un componente importante,
+pero requiere continuidad en la recolección y claridad sobre los
+materiales aceptados. Cuando las personas desconocen qué se puede
+entregar o no reciben información sobre el destino de los residuos, la
+participación tiende a debilitarse.
+
+También resulta necesario evaluar los costos de transporte,
+clasificación y tratamiento. Una política sostenible debe considerar no
+solo la cantidad de material recuperado, sino también la calidad del
+producto obtenido, la demanda de materiales reciclados y la viabilidad
+económica de las operaciones.
+
+El reto para los municipios consiste en combinar educación,
+infraestructura, coordinación institucional y mecanismos de seguimiento.
+Los resultados deben medirse con indicadores verificables, como
+toneladas recuperadas, porcentaje de contaminación de los materiales y
+reducción de residuos enviados a disposición final.
+
+====================================================== NOTICIA 2
+======================================================
+
+TÍTULO Organismos internacionales llaman a fortalecer la preparación
+ante fenómenos climáticos extremos
+
+BAJADA La planificación territorial, los sistemas de alerta y la
+protección de infraestructura crítica figuran entre las herramientas
+para reducir los impactos de inundaciones, sequías y tormentas.
+
+SECCIÓN Internacional
+
+IMAGEN DE PORTADA SUGERIDA Personal de emergencia observando un río
+crecido desde una zona segura.
+
+CONTENIDO La preparación ante fenómenos climáticos extremos se ha
+convertido en una prioridad para numerosos países. Las inundaciones, las
+sequías prolongadas, las olas de calor y las tormentas pueden afectar
+viviendas, servicios públicos, producción agrícola y redes de
+transporte.
+
+Especialistas en gestión del riesgo suelen señalar que la respuesta no
+debe comenzar cuando ocurre una emergencia. La identificación de zonas
+vulnerables, el mantenimiento de drenajes, la protección de cuencas y la
+planificación del uso del suelo permiten reducir la exposición de las
+comunidades.
+
+Los sistemas de alerta temprana también cumplen una función esencial.
+Para ser efectivos, deben combinar información técnica confiable con
+protocolos de comunicación comprensibles y acciones previamente
+definidas. Una alerta que no llega a tiempo o que no explica qué hacer
+puede perder buena parte de su utilidad.
+
+La coordinación entre instituciones nacionales, gobiernos locales,
+centros educativos y organizaciones comunitarias ayuda a que los planes
+respondan a las condiciones específicas de cada territorio. Las
+comunidades deben conocer las rutas de evacuación, los puntos de reunión
+y los canales oficiales para recibir información.
+
+La inversión en prevención puede reducir pérdidas humanas y económicas.
+Sin embargo, su eficacia depende de que las medidas se mantengan en el
+tiempo, cuenten con presupuesto y se actualicen a partir de evaluaciones
+posteriores a cada evento.
+
+====================================================== NOTICIA 3
+======================================================
+
+TÍTULO Pequeñas empresas aceleran la incorporación de herramientas
+digitales en sus operaciones
+
+BAJADA La facturación electrónica, los sistemas de inventario y las
+plataformas de atención al cliente pueden mejorar la organización de los
+negocios, aunque su adopción requiere capacitación y planificación.
+
+SECCIÓN Economía
+
+IMAGEN DE PORTADA SUGERIDA Persona administrando un pequeño comercio con
+una computadora portátil y productos en estanterías.
+
+CONTENIDO La digitalización dejó de ser una opción exclusiva de las
+grandes empresas. Cada vez más pequeños negocios consideran herramientas
+para administrar inventarios, registrar ventas, emitir comprobantes y
+mantener comunicación con sus clientes.
+
+Uno de los beneficios potenciales es la disponibilidad de información
+organizada. Un sistema de inventario, por ejemplo, permite identificar
+productos con mayor rotación, detectar faltantes y reducir compras
+innecesarias. De manera similar, un registro digital de ventas facilita
+comparar períodos y planificar gastos.
+
+No obstante, incorporar tecnología no garantiza por sí mismo una mejora
+en los resultados. Antes de adquirir una plataforma, el negocio necesita
+identificar qué problema desea resolver, cuánto puede invertir y quién
+se encargará de mantener el sistema actualizado.
+
+La capacitación es otro factor determinante. Si las herramientas son
+difíciles de utilizar o duplican tareas existentes, el personal puede
+terminar abandonándolas. Por eso conviene comenzar con procesos
+concretos y evaluar si la solución realmente ahorra tiempo o reduce
+errores.
+
+La seguridad de la información también debe formar parte de la decisión.
+Contraseñas robustas, copias de respaldo y permisos diferenciados ayudan
+a proteger datos comerciales y personales.
+
+Una estrategia gradual permite que las pequeñas empresas aprovechen la
+tecnología sin asumir costos que no pueden sostener. La clave está en
+elegir herramientas adecuadas al tamaño del negocio y revisar
+periódicamente los beneficios obtenidos.
+
+====================================================== NOTICIA 4
+======================================================
+
+TÍTULO Investigadores destacan el papel de los datos abiertos para
+mejorar la investigación científica
+
+BAJADA La publicación de conjuntos de datos, metodologías y
+documentación facilita la reproducibilidad de los estudios y permite
+nuevas colaboraciones entre equipos de investigación.
+
+SECCIÓN Ciencia
+
+IMAGEN DE PORTADA SUGERIDA Investigadora trabajando con gráficos y datos
+en una pantalla dentro de un laboratorio.
+
+CONTENIDO La disponibilidad de datos abiertos está transformando la
+manera en que se desarrollan y comparten numerosas investigaciones.
+Cuando los equipos publican sus datos junto con la metodología
+utilizada, otros investigadores pueden revisar los resultados,
+reproducir análisis y explorar nuevas preguntas.
+
+Este enfoque puede ser especialmente útil en disciplinas que trabajan
+con grandes volúmenes de información, como las ciencias ambientales, la
+salud pública, la meteorología y la ingeniería. La integración de datos
+procedentes de distintas fuentes permite estudiar fenómenos que
+difícilmente podrían comprenderse desde una sola institución.
+
+Sin embargo, abrir los datos exige cuidado. Los archivos deben incluir
+documentación suficiente para entender las variables, unidades, métodos
+de medición y limitaciones. También es necesario proteger información
+personal, respetar las condiciones de consentimiento y aplicar
+restricciones cuando exista un riesgo para las personas o las
+comunidades.
+
+La calidad de los datos es tan importante como su disponibilidad.
+Errores de transcripción, mediciones incompletas o cambios en los
+instrumentos pueden afectar las conclusiones si no se documentan
+adecuadamente.
+
+Los repositorios institucionales y las políticas de gestión de datos
+ayudan a conservar los materiales y facilitar su localización. Para que
+estas prácticas se consoliden, las instituciones necesitan reconocer el
+tiempo dedicado a organizar, describir y mantener los conjuntos de
+datos.
+
+La ciencia abierta no consiste únicamente en publicar archivos. Requiere
+procesos transparentes, documentación clara y mecanismos que permitan
+reutilizar la información de forma responsable.
+
+====================================================== NOTICIA 5
+======================================================
+
+TÍTULO Bibliotecas y centros culturales amplían sus actividades para
+atraer a nuevos públicos
+
+BAJADA Talleres, clubes de lectura y actividades comunitarias buscan
+convertir los espacios culturales en puntos de encuentro para personas
+de distintas edades.
+
+SECCIÓN Cultura
+
+IMAGEN DE PORTADA SUGERIDA Grupo de personas participando en una
+actividad de lectura en una biblioteca.
+
+CONTENIDO Las bibliotecas y los centros culturales cumplen funciones que
+van más allá del préstamo de libros o la organización de espectáculos.
+En muchas comunidades, estos espacios ofrecen oportunidades de
+aprendizaje, encuentro y participación para personas de diferentes
+edades.
+
+Los talleres de escritura, las actividades artísticas y los clubes de
+lectura permiten que los participantes compartan conocimientos y
+desarrollen nuevas habilidades. También pueden acercar la programación
+cultural a personas que normalmente no asisten a eventos especializados.
+
+La participación comunitaria es fundamental para diseñar actividades
+pertinentes. Consultar a estudiantes, familias, docentes, artistas y
+organizaciones locales ayuda a identificar intereses y barreras de
+acceso. Los horarios, el transporte y la disponibilidad de espacios
+accesibles pueden determinar quiénes logran participar.
+
+La colaboración entre instituciones educativas, gobiernos locales y
+organizaciones culturales permite ampliar recursos y diversificar la
+programación. Estas alianzas también facilitan que las actividades
+lleguen a barrios y comunidades fuera de los principales centros
+urbanos.
+
+Evaluar la asistencia es útil, pero no debería ser el único indicador de
+éxito. La continuidad de los grupos, la participación de nuevos públicos
+y la creación de proyectos comunitarios ofrecen otras señales del
+impacto de estos espacios.
+
+Fortalecer la vida cultural requiere planificación y recursos estables.
+También exige reconocer que el acceso a la cultura forma parte de las
+oportunidades de educación y participación de una comunidad.
+
+====================================================== FIN DEL PAQUETE
+======================================================
+
+Sugerencia para probar el sitio: 1. Crea cada artículo como borrador. 2.
+Selecciona la sección indicada. 3. Añade una imagen de portada propia o
+una imagen autorizada. 4. Publica los artículos. 5. Comprueba la
+portada, las categorías y las páginas individuales.

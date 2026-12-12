@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gazette — World, Business &amp; Culture News</title>
+  <meta name="description" content="The Gazette is an independent daily covering world affairs, business, technology, and culture. Breaking news, analysis, opinion, and the stories shaping the city and the world." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,400&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <div class="topbar">
+    <div class="wrap">
+      <span class="tb-left">Thursday, July 16, 2026</span>
+      <span class="tb-mid">Metropolitan Edition · Vol. CLII · No. 4,218</span>
+      <span class="tb-right">
+        <a href="#newsletter">Newsletter</a>
+        <a href="#">Sign in</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================== MASTHEAD ===================== -->
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="mh-side">
+        <b>Morning Edition</b><br />
+        Updated 07:45 EDT<br />
+        58 pages · $3.00
+      </div>
+
+      <a class="nameplate" href="index.html" aria-label="The Gazette — home">
+        <span class="the">The</span>
+        <span class="word">Gazette</span>
+        <span class="sub">World · Business · Culture — Independent since 1874</span>
+      </a>
+
+      <div class="mh-side mh-side--right">
+        <b>New York</b> · 72°F<br />
+        Partly cloudy, wind SW 6&nbsp;mph<br />
+        Markets: S&amp;P 500 <span style="color:var(--up)">▲ 0.4%</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== PRIMARY NAV ===================== -->
+  <div class="nav-bar" id="topnav">
+    <div class="wrap nav-inner">
+      <nav class="main-nav" id="main-nav" aria-label="Sections">
+        <button class="icon-btn nav-close" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <ul>
+          <li><a href="#frontpage" aria-current="page">World</a></li>
+          <li><a href="#desk-business">Business</a></li>
+          <li><a href="#desk-tech">Technology</a></li>
+          <li><a href="#desk-culture">Culture</a></li>
+          <li><a href="#top-stories">Science</a></li>
+          <li><a href="#opinion">Opinion</a></li>
+          <li><a href="#pictures">In Pictures</a></li>
+          <li><a href="article.html">Longform</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" data-search-toggle aria-label="Search The Gazette" aria-expanded="false" aria-controls="site-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a class="btn btn--press btn--sm d-none d-sm-inline-flex" href="#newsletter">Subscribe</a>
+        <button class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- slide-down search -->
+    <div class="searchbar" id="site-search">
+      <div>
+        <div class="wrap">
+          <form role="search" aria-label="Search The Gazette">
+            <input type="search" name="q" placeholder="Search the archive — people, places, topics…" aria-label="Search The Gazette" />
+            <button class="btn btn--press" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
+  <!-- ===================== LIVE TICKER ===================== -->
+  <section class="ticker" aria-label="Breaking news ticker">
+    <div class="wrap ticker-inner">
+      <span class="ticker-label"><span class="live-dot" aria-hidden="true"></span>Live</span>
+      <div class="ticker-viewport">
+        <div class="ticker-track">
+          <span class="ticker-item"><b>09:42</b> <a href="article.html">Central bank holds rates as inflation cools for a third month</a></span>
+          <span class="ticker-item"><b>09:18</b> <a href="article.html">Coastal cities sign accord to fund shared flood defenses</a></span>
+          <span class="ticker-item"><b>08:55</b> <a href="article.html">Tech giant unveils on-device translation for 40 languages</a></span>
+          <span class="ticker-item"><b>08:30</b> <a href="article.html">National museum returns 61 artifacts after decade-long review</a></span>
+          <span class="ticker-item"><b>08:04</b> <a href="article.html">Transit authority approves overnight service on three lines</a></span>
+          <span class="ticker-item"><b>07:41</b> <a href="article.html">Wheat futures ease as export corridor reopens</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+
+    <!-- ===================== FRONT PAGE ===================== -->
+    <section class="frontpage wrap" id="frontpage" aria-labelledby="lead-h">
+      <div class="fp-grid">
+
+        <!-- left rail: world in brief -->
+        <div class="briefs" data-reveal>
+          <h2>World in Brief</h2>
+          <ul class="brief-list">
+            <li>
+              <span class="dateline">Geneva</span>
+              <h3><a class="hl" href="article.html">Health assembly agrees on a global pandemic-response fund</a></h3>
+            </li>
+            <li>
+              <span class="dateline">Nairobi</span>
+              <h3><a class="hl" href="article.html">Regional bloc opens single trade zone across nine states</a></h3>
+            </li>
+            <li>
+              <span class="dateline">Brussels</span>
+              <h3><a class="hl" href="article.html">Lawmakers back landmark rules for artificial-intelligence audits</a></h3>
+            </li>
+            <li>
+              <span class="dateline">Tokyo</span>
+              <h3><a class="hl" href="article.html">Yen steadies after finance ministry signals intervention</a></h3>
+            </li>
+            <li>
+              <span class="dateline">Bogotá</span>
+              <h3><a class="hl" href="article.html">Peace commission publishes its final 900-page report</a></h3>
+            </li>
+          </ul>
+          <a class="brief-more" href="#">All world briefs
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <!-- center: dominant lead -->
+        <article class="lead" data-reveal>
+          <a class="frame frame--3x2" href="article.html" tabindex="-1" aria-hidden="true">
+            <img src="img/breaking.jpg" alt="Delegates gathered in a large domed assembly hall during a summit vote" />
+          </a>
+          <span class="kicker"><span class="tag tag--solid">World</span> The Lead</span>
+          <h1 class="lead-title" id="lead-h"><a href="article.html">Nations Agree on a Historic Climate-Adaptation Fund After Marathon Talks</a></h1>
+          <p class="lead-dek">After eleven days and a final all-night session, 140 governments signed a $90&nbsp;billion pact to shore up the coastlines, farmland, and water systems most exposed to a warming climate — a deal negotiators had twice declared dead.</p>
+          <div class="lead-foot">
+            <span class="avatar"><img src="img/author1.jpg" alt="Portrait of correspondent Helena Marsh" /></span>
+            <span class="byline">By <strong>Helena Marsh</strong>, Chief Diplomatic Correspondent</span>
+            <span class="dot"></span>
+            <span class="dateline">12 min read</span>
+          </div>
+        </article>
+
+        <!-- right rail: more top stories -->
+        <aside class="rail" aria-label="More top stories">
+          <div class="rail-head">More Top Stories</div>
+          <article class="sstory" data-reveal>
+            <a class="frame frame--16x9" href="article.html" tabindex="-1" aria-hidden="true">
+              <img src="img/lead2.jpg" alt="Container cranes at a busy commercial shipping port at dusk" />
+            </a>
+            <span class="kicker kicker--ink">Business</span>
+            <h3><a class="hl" href="article.html">Global Trade Rebounds as Shipping Rates Fall to a Two-Year Low</a></h3>
+            <p class="byline">By <strong>Daniel Okoro</strong></p>
+          </article>
+          <article class="sstory" data-reveal>
+            <a class="frame frame--16x9" href="article.html" tabindex="-1" aria-hidden="true">
+              <img src="img/lead3.jpg" alt="A printing press running the morning edition of a newspaper" />
+            </a>
+            <span class="kicker kicker--ink">Media</span>
+            <h3><a class="hl" href="article.html">Local Newsrooms Are Quietly Rebuilding — On Reader Money</a></h3>
+            <p class="byline">By <strong>Priya Nair</strong></p>
+          </article>
+          <article class="sstory" data-reveal>
+            <a class="frame frame--16x9" href="article.html" tabindex="-1" aria-hidden="true">
+              <img src="img/top2.jpg" alt="Storm clouds gathering over a flooded rural highway" />
+            </a>
+            <span class="kicker kicker--ink">Climate</span>
+            <h3><a class="hl" href="article.html">The Coastal Towns Rewriting Their Maps Before the Water Arrives</a></h3>
+            <p class="byline">By <strong>Mara Ellison</strong></p>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== TOP STORIES GRID ===================== -->
+    <section class="section band" id="top-stories" aria-labelledby="ts-h">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id="ts-h">Across the Desks</h2>
+          <span class="rule"></span>
+          <a class="more" href="#">Full front page
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="story-grid">
+          <article class="story-card" data-reveal>
+            <a class="frame frame--16x9" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/top1.jpg" alt="Voters queuing outside a polling station on election morning" /></a>
+            <div class="meta"><span class="tag tag--ink">Politics</span><span class="dateline">Jul 16</span></div>
+            <h3><a class="hl" href="article.html">Record Turnout Reshapes the Map in a Bellwether Region</a></h3>
+            <p>Younger voters broke a decade-long pattern, and three seats no one was watching flipped by dawn.</p>
+            <p class="byline">By <strong>Owen Whitfield</strong> · 6 min</p>
+          </article>
+          <article class="story-card" data-reveal>
+            <a class="frame frame--16x9" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/business.jpg" alt="A glass office tower reflecting the financial district skyline" /></a>
+            <div class="meta"><span class="tag tag--ink">Business</span><span class="dateline">Jul 16</span></div>
+            <h3><a class="hl" href="article.html">The Quiet Merger That Could Redraw the Energy Grid</a></h3>
+            <p>Two utilities most people have never heard of are about to control power for eleven million homes.</p>
+            <p class="byline">By <strong>Daniel Okoro</strong> · 8 min</p>
+          </article>
+          <article class="story-card" data-reveal>
+            <a class="frame frame--16x9" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/tech.jpg" alt="Close-up of a circuit board with a translucent processor" /></a>
+            <div class="meta"><span class="tag tag--ink">Technology</span><span class="dateline">Jul 15</span></div>
+            <h3><a class="hl" href="article.html">Inside the Lab Teaching Phones to Translate Without the Cloud</a></h3>
+            <p>A small team says on-device models can end the privacy trade-off that has defined a decade of apps.</p>
+            <p class="byline">By <strong>Sofia Rael</strong> · 9 min</p>
+          </article>
+          <article class="story-card" data-reveal>
+            <a class="frame frame--16x9" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/top4.jpg" alt="A wide airport terminal with travelers at departure gates" /></a>
+            <div class="meta"><span class="tag tag--ink">Travel</span><span class="dateline">Jul 15</span></div>
+            <h3><a class="hl" href="article.html">Night Trains Are Back, and They're Selling Out Months Ahead</a></h3>
+            <p>A generation that swore off short-haul flights has revived a service the airlines left for dead.</p>
+            <p class="byline">By <strong>Priya Nair</strong> · 5 min</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTERIOR: DESKS + SIDEBAR ===================== -->
+    <section class="section wrap" id="interior" aria-labelledby="int-h">
+      <h2 id="int-h" class="visually-hidden">Sections and columns</h2>
+      <div class="interior">
+
+        <!-- main column: the desks -->
+        <div class="desks">
+
+          <!-- WORLD -->
+          <div class="desk" id="desk-world">
+            <div class="sec-head" data-reveal>
+              <h2>World</h2><span class="rule"></span>
+              <a class="more" href="#">More world<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="desk-grid">
+              <article class="desk-feature" data-reveal>
+                <a class="frame frame--3x2" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/world.jpg" alt="An aerial view of a dense city skyline at golden hour" /></a>
+                <span class="kicker">Dispatch · Istanbul</span>
+                <h3><a class="hl" href="article.html">The City That Straddles Two Continents Is Rewriting Its Water Rules</a></h3>
+                <p>Facing a third dry winter, one of the world's oldest metropolises is turning centuries-old cisterns back on — and asking sixteen million people to change how they live.</p>
+                <p class="byline">By <strong>Helena Marsh</strong> · 10 min</p>
+              </article>
+              <ul class="desk-list" data-reveal>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/top1.jpg" alt="Crowd gathered in a public square" /></a>
+                  <div><span class="dateline">Santiago</span><h4><a class="hl" href="article.html">Assembly Delivers a New Constitution to Voters</a></h4></div>
+                </li>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/wbrief.jpg" alt="A bridge spanning a wide river between city districts" /></a>
+                  <div><span class="dateline">Cairo</span><h4><a class="hl" href="article.html">A New Bridge Reconnects Neighborhoods Split for 40 Years</a></h4></div>
+                </li>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/breaking.jpg" alt="Delegates in a summit hall" /></a>
+                  <div><span class="dateline">Vienna</span><h4><a class="hl" href="article.html">Talks Resume on a Long-Stalled Water-Sharing Treaty</a></h4></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- BUSINESS -->
+          <div class="desk" id="desk-business">
+            <div class="sec-head" data-reveal>
+              <h2>Business</h2><span class="rule"></span>
+              <a class="more" href="#">More business<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="desk-grid">
+              <article class="desk-feature" data-reveal>
+                <a class="frame frame--3x2" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/lead2.jpg" alt="Container ships and cranes at a major shipping port" /></a>
+                <span class="kicker">Analysis · Trade</span>
+                <h3><a class="hl" href="article.html">Why the World's Supply Chains Suddenly Have Room to Breathe</a></h3>
+                <p>Freight rates have fallen for six straight weeks. Behind the relief is a rare alignment of new ships, softer demand, and a reopened corridor — and no one agrees on how long it lasts.</p>
+                <p class="byline">By <strong>Daniel Okoro</strong> · 8 min</p>
+              </article>
+              <ul class="desk-list" data-reveal>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/business.jpg" alt="Financial district office towers" /></a>
+                  <div><span class="dateline">Markets</span><h4><a class="hl" href="article.html">Stocks Steady as Central Bank Signals a Pause</a></h4></div>
+                </li>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/tech.jpg" alt="Server hardware in a data center" /></a>
+                  <div><span class="dateline">Deals</span><h4><a class="hl" href="article.html">Chipmaker Buys Its Way Into the Power-Grid Business</a></h4></div>
+                </li>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/top4.jpg" alt="Airport departures board" /></a>
+                  <div><span class="dateline">Labor</span><h4><a class="hl" href="article.html">Four-Day Week Trial Ends With Most Firms Keeping It</a></h4></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- TECHNOLOGY -->
+          <div class="desk" id="desk-tech">
+            <div class="sec-head" data-reveal>
+              <h2>Technology</h2><span class="rule"></span>
+              <a class="more" href="#">More technology<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="desk-grid">
+              <article class="desk-feature" data-reveal>
+                <a class="frame frame--3x2" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/tech.jpg" alt="A translucent processor on a lit circuit board" /></a>
+                <span class="kicker">Feature · Privacy</span>
+                <h3><a class="hl" href="article.html">The Push to Move Artificial Intelligence Off the Cloud and Onto Your Desk</a></h3>
+                <p>A wave of small, efficient models is arriving on laptops and phones. The promise is speed and privacy; the catch is what happens to the companies built on your data.</p>
+                <p class="byline">By <strong>Sofia Rael</strong> · 9 min</p>
+              </article>
+              <ul class="desk-list" data-reveal>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/top3.jpg" alt="A subway platform with an arriving train" /></a>
+                  <div><span class="dateline">Cities</span><h4><a class="hl" href="article.html">The Sensor Network Predicting Delays Before They Happen</a></h4></div>
+                </li>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/lead3.jpg" alt="Newspapers coming off a press" /></a>
+                  <div><span class="dateline">Media</span><h4><a class="hl" href="article.html">Newsrooms Test Tools That Flag Their Own Mistakes</a></h4></div>
+                </li>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/opinion.jpg" alt="A typewriter beside a stack of paper" /></a>
+                  <div><span class="dateline">Web</span><h4><a class="hl" href="article.html">The Slow Return of the Personal Website</a></h4></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CULTURE -->
+          <div class="desk" id="desk-culture">
+            <div class="sec-head" data-reveal>
+              <h2>Culture</h2><span class="rule"></span>
+              <a class="more" href="#">More culture<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="desk-grid">
+              <article class="desk-feature" data-reveal>
+                <a class="frame frame--3x2" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/culture.jpg" alt="Visitors walking through a sunlit museum gallery" /></a>
+                <span class="kicker">Review · Exhibition</span>
+                <h3><a class="hl" href="article.html">A Landmark Show Asks Who Really Owns the Story of a Century</a></h3>
+                <p>The national museum's most ambitious exhibition in a generation pairs returned artifacts with the archives that document how they left — and refuses to give visitors an easy conclusion.</p>
+                <p class="byline">By <strong>Isabel Ferrante</strong> · 7 min</p>
+              </article>
+              <ul class="desk-list" data-reveal>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/artinline.jpg" alt="A crowd at an outdoor cultural festival" /></a>
+                  <div><span class="dateline">Music</span><h4><a class="hl" href="article.html">The Festival That Books Its Whole Lineup From the City</a></h4></div>
+                </li>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/arthero.jpg" alt="A quiet city street with historic architecture" /></a>
+                  <div><span class="dateline">Books</span><h4><a class="hl" href="article.html">Five Debut Novels Redrawing the Map of the City Story</a></h4></div>
+                </li>
+                <li>
+                  <a class="frame frame--1x1" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/lead2.jpg" alt="A harbor at dusk" /></a>
+                  <div><span class="dateline">Film</span><h4><a class="hl" href="article.html">The Documentary Shot Entirely on the Night Ferry</a></h4></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- sidebar: trending + markets + subscribe -->
+        <aside class="sidebar" aria-label="Trending and markets">
+          <div class="side-block" data-reveal>
+            <div class="side-title"><span class="live-dot" aria-hidden="true"></span>Most Read</div>
+            <ol class="trend-list">
+              <li><div><h4><a class="hl" href="article.html">The Locksmith Who Knows Every Door in the Old Quarter</a></h4><span class="dateline">Culture · 5 min</span></div></li>
+              <li><div><h4><a class="hl" href="article.html">What the New Housing Law Actually Means for Renters</a></h4><span class="dateline">City · 7 min</span></div></li>
+              <li><div><h4><a class="hl" href="article.html">Meet the Teenagers Fact-Checking City Hall</a></h4><span class="dateline">Politics · 6 min</span></div></li>
+              <li><div><h4><a class="hl" href="article.html">How a Corner Café Became the District's Newsroom</a></h4><span class="dateline">Media · 4 min</span></div></li>
+              <li><div><h4><a class="hl" href="article.html">The Last Payphone Downtown Still Rings — and Someone Answers</a></h4><span class="dateline">Feature · 8 min</span></div></li>
+            </ol>
+          </div>
+
+          <div class="side-block" data-reveal>
+            <div class="side-title">Markets</div>
+            <div class="markets">
+              <div class="mkt-row"><span class="mkt-name">S&amp;P 500</span><span class="mkt-val">5,412.8</span><span class="mkt-chg up"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 9H5z"/></svg>0.42%</span></div>
+              <div class="mkt-row"><span class="mkt-name">Nasdaq</span><span class="mkt-val">17,689.1</span><span class="mkt-chg up"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 9H5z"/></svg>0.61%</span></div>
+              <div class="mkt-row"><span class="mkt-name">Dow Jones</span><span class="mkt-val">39,204.5</span><span class="mkt-chg down"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19l-7-9h14z"/></svg>0.15%</span></div>
+              <div class="mkt-row"><span class="mkt-name">FTSE 100</span><span class="mkt-val">8,146.2</span><span class="mkt-chg up"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 9H5z"/></svg>0.28%</span></div>
+              <div class="mkt-row"><span class="mkt-name">Brent Crude</span><span class="mkt-val">$81.34</span><span class="mkt-chg down"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19l-7-9h14z"/></svg>0.73%</span></div>
+              <div class="mkt-row"><span class="mkt-name">Gold</span><span class="mkt-val">$2,388.0</span><span class="mkt-chg up"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l7 9H5z"/></svg>0.31%</span></div>
+            </div>
+            <div class="mkt-foot">Delayed 15 min · Close July 15</div>
+          </div>
+
+          <div class="side-block" data-reveal>
+            <div class="side-title">The Evening Wrap</div>
+            <div class="weather">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 18a5 5 0 0 1-.5-9.97A6 6 0 0 1 19 9a4 4 0 0 1-.5 9H8z"/><path d="M12 3v1M4.2 6.2l.7.7M19.8 6.2l-.7.7" stroke-linecap="round"/></svg>
+              <div class="w-meta">
+                A five-minute newsletter that catches you up before dinner. No apps, no autoplay.<br />
+                <a href="#newsletter" style="color:var(--press)">Sign up free →</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ===================== OPINION BAND ===================== -->
+    <section class="section opinion" id="opinion" aria-labelledby="op-h">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id="op-h">Opinion &amp; Ideas</h2><span class="rule"></span>
+          <a class="more" href="#">All columns<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="op-grid">
+          <article class="op-lead" data-reveal>
+            <a class="frame frame--16x9" href="article.html" tabindex="-1" aria-hidden="true"><img src="img/opinion.jpg" alt="A vintage typewriter on an editor's desk beside printed pages" /></a>
+            <span class="kicker">The Gazette View</span>
+            <h3><a href="article.html">A Climate Fund Is Only as Good as the Countries That Pay Into It</a></h3>
+            <p>The pact signed this week is a genuine achievement. But history is littered with grand communiqués that quietly went unfunded. The measure of this agreement will not be the headline number — it will be the first invoice, and who actually pays it.</p>
+            <p class="byline" style="color:#8a929d">The Editorial Board</p>
+          </article>
+
+          <div class="op-divide">
+            <article class="op-card" data-reveal>
+              <div class="op-head">
+                <span class="avatar"><img src="img/author2.jpg" alt="Portrait of columnist Amara Cole" /></span>
+                <div><div class="op-name">Amara Cole</div><div class="op-role">Economics</div></div>
+              </div>
+              <h3><a href="article.html">Cheap Freight Won't Save Us From the Next Shock</a></h3>
+              <p>Every calm stretch teaches the same lesson we forget: resilience is a cost you pay before you need it.</p>
+            </article>
+            <article class="op-card" data-reveal>
+              <div class="op-head">
+                <span class="avatar"><img src="img/author3.jpg" alt="Portrait of columnist Theo Vance" /></span>
+                <div><div class="op-name">Theo Vance</div><div class="op-role">Technology</div></div>
+              </div>
+              <h3><a href="article.html">Your Phone Doesn't Need the Cloud to Be Smart Anymore</a></h3>
+              <p>The most interesting thing about on-device AI isn't what it can do. It's what it no longer has to send away.</p>
+            </article>
+            <article class="op-card" data-reveal>
+              <div class="op-head">
+                <span class="avatar"><img src="img/author4.jpg" alt="Portrait of columnist Rina Adeyemi" /></span>
+                <div><div class="op-name">Rina Adeyemi</div><div class="op-role">Culture</div></div>
+              </div>
+              <h3><a href="article.html">Give the Artifacts Back — and Keep Telling the Story</a></h3>
+              <p>Return is not an ending. Done honestly, it's the start of a much harder, more interesting conversation.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== IN PICTURES ===================== -->
+    <section class="section wrap" id="pictures" aria-labelledby="pic-h">
+      <div class="sec-head" data-reveal>
+        <h2 id="pic-h">In Pictures</h2><span class="rule"></span>
+        <a class="more" href="#">Photo desk<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="gallery" data-reveal>
+        <a href="article.html">
+          <img src="img/artinline.jpg" alt="A large crowd filling a city square during a public gathering" />
+          <span class="cap"><span class="k">The Square</span>Thousands Gather as the Accord Is Announced</span>
+        </a>
+        <a href="article.html">
+          <img src="img/top2.jpg" alt="Floodwater covering a rural road under a stormy sky" />
+          <span class="cap"><span class="k">Climate</span>After the Water Recedes</span>
+        </a>
+        <a href="article.html">
+          <img src="img/culture.jpg" alt="Visitors moving through a bright museum hall" />
+          <span class="cap"><span class="k">Culture</span>Opening Night at the Museum</span>
+        </a>
+        <a href="article.html">
+          <img src="img/top3.jpg" alt="Commuters on a busy underground platform" />
+          <span class="cap"><span class="k">Cities</span>The Night the Trains Ran Late</span>
+        </a>
+        <a href="article.html">
+          <img src="img/wbrief.jpg" alt="A bridge lit at dusk over a wide river" />
+          <span class="cap"><span class="k">Dispatch</span>A Bridge Reopens After Forty Years</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== NEWSLETTER ===================== -->
+    <section class="section news" id="newsletter" aria-labelledby="news-h">
+      <div class="wrap news-inner">
+        <div data-reveal>
+          <span class="kicker">The Morning Briefing</span>
+          <h2 id="news-h">The day, before it starts. In one email.</h2>
+          <p>Every weekday at 6 a.m. we send the six stories that matter, the markets at a glance, and one piece worth your full attention. Written by the desk, edited by humans.</p>
+        </div>
+        <form class="news-form" data-reveal novalidate>
+          <label class="dateline" for="news-email">Email address</label>
+          <div class="news-row" style="margin-top:.5rem">
+            <input class="news-input" type="email" id="news-email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="news-note" />
+            <button class="btn btn--press" type="submit">Subscribe free</button>
+          </div>
+          <p class="news-msg" role="status" aria-live="polite"></p>
+          <p class="news-note" id="news-note">Join 214,000 readers. No spam, unsubscribe anytime.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="the">The</span>
+          <span class="word">Gazette</span>
+          <p>An independent daily covering the world, business, technology, and culture. Reader-funded, ad-light, and printed in this city since 1874.</p>
+          <div class="foot-social">
+            <a href="#" aria-label="The Gazette on X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.5h3.3l-7.2 8.2 8.5 11.3h-6.7l-5.2-6.9-6 6.9H1.5l7.7-8.8L1 2.5h6.8l4.7 6.3 6.4-6.3Zm-1.2 17.6h1.8L7.4 4.3H5.5l12.2 15.8Z"/></svg>
+            </a>
+            <a href="#" aria-label="The Gazette on Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V7c0-.8.5-1 .9-1H17V2.5h-2.5C11.7 2.5 11 4.5 11 6.6v1.9H8.5V12H11v9.5h3V12h2.4l.4-3.5H14Z"/></svg>
+            </a>
+            <a href="#" aria-label="The Gazette on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3.5 8.5h3v12h-3v-12Zm5 0h2.9v1.6h.04c.4-.76 1.4-1.6 2.9-1.6 3.1 0 3.66 2 3.66 4.7v7.3h-3v-6.5c0-1.55-.03-3.55-2.16-3.55-2.16 0-2.49 1.7-2.49 3.44v6.6h-3v-12Z"/></svg>
+            </a>
+            <a href="#" aria-label="The Gazette RSS feed">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.2" cy="17.8" r="2.2"/><path d="M4 10.2v3.1c3.7 0 6.7 3 6.7 6.7h3.1c0-5.4-4.4-9.8-9.8-9.8Zm0-5.7v3.1c7 0 12.6 5.7 12.6 12.6h3.1C22.8 12 14.5 4.5 4 4.5Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="foot-col">
+          <h4>Sections</h4>
+          <ul>
+            <li><a href="#frontpage">World</a></li>
+            <li><a href="#desk-business">Business</a></li>
+            <li><a href="#desk-tech">Technology</a></li>
+            <li><a href="#desk-culture">Culture</a></li>
+            <li><a href="#opinion">Opinion</a></li>
+            <li><a href="#pictures">In Pictures</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h4>The Paper</h4>
+          <ul>
+            <li><a href="#">About The Gazette</a></li>
+            <li><a href="#">Masthead &amp; staff</a></li>
+            <li><a href="#">Standards &amp; ethics</a></li>
+            <li><a href="#">Corrections</a></li>
+            <li><a href="#">Pitch a story</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h4>Subscribe</h4>
+          <ul>
+            <li><a href="#newsletter">Newsletters</a></li>
+            <li><a href="#">Digital &amp; print</a></li>
+            <li><a href="#">Gift a subscription</a></li>
+            <li><a href="#">Student rate</a></li>
+            <li><a href="#">Advertise</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 The Gazette Media Company. All rights reserved.</span>
+        <span>Privacy · Terms · Cookie preferences · Accessibility</span>
+        <span class="uic">Free template by <b>uiCookies</b></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
