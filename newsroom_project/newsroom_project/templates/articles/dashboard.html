@@ -1,104 +1,169 @@
 {% extends "base.html" %}
 {% block title %}Redacción — Voz Estudiantil{% endblock %}
+
 {% block content %}
 <main class="portal">
     <p class="portal-meta">PANEL DE REDACCIÓN</p>
     <h1>{% if is_editor %}Mesa editorial{% else %}Mis artículos{% endif %}</h1>
 
-    {% if user_role != "editor" %}
-    <p><a class="btn-news" href="{% url 'article_create' %}">+ Crear artículo</a></p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <a class="btn-news" href="{% url 'article_create' %}">+ Crear artículo</a>
+
+        {% if is_editor %}
+            <a class="btn-outline-news" href="{% url 'donation_page_edit' %}">
+                Editar página de donaciones
+            </a>
+        {% endif %}
+    </div>
+
+    {% if is_editor %}
+        <p class="portal-meta">
+            Puedes crear artículos, revisar los de otros escritores, publicarlos
+            cuando estén listos y administrar el archivo editorial.
+        </p>
     {% else %}
-    <p class="portal-meta">Revisa los artículos marcados como listos y publícalos cuando estén aprobados.</p>
-    <p><a class="btn-outline-news" href="{% url 'donation_page_edit' %}">Editar página de donaciones</a></p>
+        <p class="portal-meta">
+            Puedes crear y editar tus artículos, marcarlos como listos para revisión
+            y archivar tu trabajo.
+        </p>
     {% endif %}
 
     <div class="table-responsive">
         <table class="table align-middle">
             <thead>
                 <tr>
-                    <th>Artículo</th><th>Autor</th><th>Estado</th><th>Actualizado</th><th>Acciones</th>
+                    <th>Artículo</th>
+                    <th>Autor</th>
+                    <th>Estado</th>
+                    <th>Actualizado</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
+
             <tbody>
             {% for a in articles %}
                 <tr>
                     <td>
                         <strong>{{ a.title }}</strong>
-                        {% if a.is_archived %}<br><small class="text-muted">Archivado</small>{% endif %}
+                        {% if a.is_archived %}
+                            <br><small class="text-muted">Archivado</small>
+                        {% endif %}
                     </td>
+
                     <td>{{ a.author.username }}</td>
+
                     <td>
                         {% if a.is_archived %}
                             <span class="badge bg-secondary">Archivado</span>
                         {% else %}
                             {{ a.get_status_display }}
                         {% endif %}
+
                         {% if a.is_featured and a.status == "published" %}
                             <span class="badge bg-primary">En portada</span>
                         {% endif %}
                     </td>
+
                     <td>{{ a.updated_at|date:"d/m/Y H:i" }}</td>
+
                     <td>
                         <div class="d-flex flex-wrap gap-2">
-                        {% if a.author_id == user.id and not a.is_archived and a.status != "published" or user_role == "admin" or user.is_staff %}
-                            <a href="{% url 'article_edit' a.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
-                        {% endif %}
 
-                        {% if not is_editor and a.author_id == user.id and not a.is_archived and a.status == "in_progress" %}
-                            <form method="post" action="{% url 'article_mark_ready' a.pk %}">
-                                {% csrf_token %}<button class="btn btn-sm btn-success">Marcar como listo</button>
-                            </form>
-                        {% endif %}
+                            {# Writers edit their own articles; editors/admins can edit all. #}
+                            {% if a.author_id == user.id and not a.is_archived and a.status != "published" or is_editor and not a.is_archived %}
+                                <a href="{% url 'article_edit' a.pk %}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Editar
+                                </a>
+                            {% endif %}
 
-                        {% if not is_editor and a.author_id == user.id and not a.is_archived and a.status == "ready" %}
-                            <form method="post" action="{% url 'article_reopen' a.pk %}">
-                                {% csrf_token %}<button class="btn btn-sm btn-outline-secondary">Seguir editando</button>
-                            </form>
-                        {% endif %}
-
-                        {% if is_editor and a.status == "ready" and not a.is_archived %}
-                            <form method="post" action="{% url 'article_publish' a.pk %}" onsubmit="return confirm('¿Publicar este artículo?')">
-                                {% csrf_token %}<button class="btn btn-sm btn-success">Publicar</button>
-                            </form>
-                        {% endif %}
-
-                        {% if a.status == "published" and not a.is_archived %}
-                            <a href="{% url 'article_detail' a.slug %}" class="btn btn-sm btn-outline-secondary">Ver publicado</a>
-                        {% endif %}
-
-                        {% if not a.is_archived %}
-                            {% if is_editor or a.author_id == user.id %}
-                                <form method="post" action="{% url 'article_archive' a.pk %}" onsubmit="return confirm('¿Archivar este artículo? Dejará de aparecer públicamente.')">
-                                    {% csrf_token %}<button class="btn btn-sm btn-warning">Archivar</button>
+                            {# The author, including an editor who created the article, can mark it ready. #}
+                            {% if a.author_id == user.id and not a.is_archived and a.status == "in_progress" %}
+                                <form method="post" action="{% url 'article_mark_ready' a.pk %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        Marcar como listo
+                                    </button>
                                 </form>
                             {% endif %}
-                        {% else %}
-                            {% if is_editor or a.author_id == user.id %}
-                                <form method="post" action="{% url 'article_unarchive' a.pk %}" onsubmit="return confirm('¿Restaurar este artículo?')">
-                                    {% csrf_token %}<button class="btn btn-sm btn-outline-success">Restaurar</button>
+
+                            {% if a.author_id == user.id and not a.is_archived and a.status == "ready" %}
+                                <form method="post" action="{% url 'article_reopen' a.pk %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                        Seguir editando
+                                    </button>
                                 </form>
                             {% endif %}
-                        {% endif %}
 
-                        {% if user_role == "admin" or user.is_staff %}
-                            <form method="post" action="{% url 'article_delete' a.pk %}" onsubmit="return confirm('¿Eliminar permanentemente este artículo?')">
-                                {% csrf_token %}<button class="btn btn-sm btn-outline-danger">Eliminar</button>
-                            </form>
-                        {% endif %}
+                            {% if is_editor and a.status == "ready" and not a.is_archived %}
+                                <form method="post"
+                                      action="{% url 'article_publish' a.pk %}"
+                                      onsubmit="return confirm('¿Publicar este artículo?')">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        Publicar
+                                    </button>
+                                </form>
+                            {% endif %}
+
+                            {% if a.status == "published" and not a.is_archived %}
+                                <a href="{% url 'article_detail' a.slug %}"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    Ver publicado
+                                </a>
+                            {% endif %}
+
+                            {# Editors/admins can archive any article; writers only their own. #}
+                            {% if is_editor or a.author_id == user.id %}
+                                {% if not a.is_archived %}
+                                    <form method="post"
+                                          action="{% url 'article_archive' a.pk %}"
+                                          onsubmit="return confirm('¿Archivar este artículo?')">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-warning">
+                                            Archivar
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <form method="post" action="{% url 'article_unarchive' a.pk %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-success">
+                                            Restaurar
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            {% endif %}
+
+                            {% if user_role == "admin" or user.is_staff %}
+                                <form method="post"
+                                      action="{% url 'article_delete' a.pk %}"
+                                      onsubmit="return confirm('¿Eliminar permanentemente este artículo?')">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        Eliminar
+                                    </button>
+                                </form>
+                            {% endif %}
                         </div>
                     </td>
                 </tr>
             {% empty %}
-                <tr><td colspan="5">Todavía no hay artículos.</td></tr>
+                <tr>
+                    <td colspan="5">Todavía no hay artículos.</td>
+                </tr>
             {% endfor %}
             </tbody>
         </table>
     </div>
+
     <p class="portal-meta">
         {% if is_editor %}
-            La mesa editorial muestra los artículos de todos los escritores. Solo los artículos listos pueden publicarse.
+            La mesa editorial muestra los artículos de todos los escritores.
+            Los artículos deben estar marcados como listos antes de publicarse.
         {% else %}
-            Puedes mantener tus artículos en proceso, enviarlos a revisión cuando estén listos o archivarlos.
+            Puedes mantener tus artículos en proceso, enviarlos a revisión cuando
+            estén listos o archivarlos.
         {% endif %}
     </p>
 </main>

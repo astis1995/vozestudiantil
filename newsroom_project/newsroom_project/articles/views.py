@@ -2,6 +2,8 @@ import re
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
+from django.core.validators import URLValidator
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -9,12 +11,11 @@ from django.views.decorators.http import require_POST
 
 from .forms import ArticleForm, DonationPageForm
 from .models import Article, DonationPage
-from .permissions import writer_required, get_user_role
-from django.core.exceptions import ValidationError
-from django.core.validators import URLValidator
+from .permissions import get_user_role, writer_required
 
 
 def is_editor(user):
+    """Editors, admins and Django staff can manage the editorial workflow."""
     return get_user_role(user) in ("editor", "admin") or user.is_staff
 
 
@@ -23,6 +24,7 @@ def is_admin(user):
 
 
 def can_manage_article(user, article):
+    """Writers manage their own articles; editors/admins manage all articles."""
     return article.author_id == user.id or is_editor(user)
 
 
@@ -30,7 +32,9 @@ def save_article_with_featured(form):
     with transaction.atomic():
         article = form.save(commit=False)
         if article.is_featured:
-            Article.objects.filter(is_featured=True).exclude(pk=article.pk).update(is_featured=False)
+            Article.objects.filter(is_featured=True).exclude(pk=article.pk).update(
+                is_featured=False
+            )
         article.save()
         form.save_m2m()
     return article
@@ -46,7 +50,6 @@ def home(request):
 
 
 # Number of article-body characters to display before the in-article ad.
-# Change this value to adjust the ad placement threshold.
 ARTICLE_AD_MIN_CHARACTERS = 1200
 
 
@@ -55,17 +58,29 @@ def normalize_ad_url(value):
     value = (value or "").strip()
     if not value:
         return "", False
+
     if value.startswith(("https://", "http://")):
         URLValidator(schemes=["http", "https"])(value)
         return value, True
-    if value.startswith("//") or "\\" in value or ".." in value:
-        raise ValidationError("Usa una URL http(s), una ruta interna o un slug válido.")
+
+    if value.startswith("//") or "\\\\" in value or ".." in value:
+        raise ValidationError(
+            "Usa una URL http(s), una ruta interna o un slug válido."
+        )
+
     if value.startswith("/"):
         if not re.fullmatch(r"/[A-Za-z0-9_/-]*", value):
-            raise ValidationError("La ruta interna contiene caracteres no permitidos.")
+            raise ValidationError(
+                "La ruta interna contiene caracteres no permitidos."
+            )
         return value, False
+
     if not re.fullmatch(r"[A-Za-z0-9_-]+", value):
-        raise ValidationError("El slug interno solo puede contener letras, números, guiones y guiones bajos.")
+        raise ValidationError(
+            "El slug interno solo puede contener letras, números, "
+            "guiones y guiones bajos."
+        )
+
     return f"/{value}/", False
 
 
@@ -81,7 +96,6 @@ def split_article_for_ad(body, threshold=ARTICLE_AD_MIN_CHARACTERS):
         return body, ""
 
     sentence_end = body.find(".", threshold)
-
     if sentence_end == -1:
         return body, ""
 
@@ -92,18 +106,24 @@ def split_article_for_ad(body, threshold=ARTICLE_AD_MIN_CHARACTERS):
 def article_detail(request, slug):
     article = get_object_or_404(
         Article.objects.select_related("author", "author__account_profile"),
-        slug=slug, status="published", is_archived=False,
+        slug=slug,
+        status="published",
+        is_archived=False,
     )
     body_before_ad, body_after_ad = split_article_for_ad(article.body)
     ad_url, ad_url_external = normalize_ad_url(article.ad_url)
 
-    return render(request, "articles/detail.html", {
-        "article": article,
-        "body_before_ad": body_before_ad,
-        "body_after_ad": body_after_ad,
-        "ad_url": ad_url,
-        "ad_url_external": ad_url_external,
-    })
+    return render(
+        request,
+        "articles/detail.html",
+        {
+            "article": article,
+            "body_before_ad": body_before_ad,
+            "body_after_ad": body_after_ad,
+            "ad_url": ad_url,
+            "ad_url_external": ad_url_external,
+        },
+    )
 
 
 @writer_required
@@ -111,89 +131,130 @@ def dashboard(request):
     if is_editor(request.user):
         articles = Article.objects.select_related("author").all()
     else:
-        articles = Article.objects.filter(author=request.user).select_related("author")
+        articles = Article.objects.filter(author=request.user).select_related(
+            "author"
+        )
+
     articles = articles.order_by("is_archived", "status", "-updated_at")
-    return render(request, "articles/dashboard.html", {
-        "articles": articles,
-        "is_editor": is_editor(request.user),
-        "user_role": get_user_role(request.user),
-    })
+
+    return render(
+        request,
+        "articles/dashboard.html",
+        {
+            "articles": articles,
+            "is_editor": is_editor(request.user),
+            "user_role": get_user_role(request.user),
+        },
+    )
 
 
 @writer_required
 def article_create(request):
-    if get_user_role(request.user) == "editor":
-        messages.error(request, "Los editores revisan y publican artículos; solo los escritores crean artículos.")
-        return redirect("dashboard")
+    """
+    Writers, editors and admins can create articles.
+    Every newly created article starts as in_progress and is authored by
+    the currently authenticated user.
+    """
     if request.method == "POST":
         form = ArticleForm(request.POST, request.FILES)
+
         if form.is_valid():
             try:
                 normalize_ad_url(form.cleaned_data.get("ad_url"))
             except ValidationError as exc:
                 form.add_error("ad_url", exc)
+
             if not form.errors:
                 article = form.save(commit=False)
                 article.author = request.user
                 article.status = "in_progress"
                 article.is_featured = False
 
-                # The article needs a primary key before its ad image can be
-                # stored under ads/articles/<article_id>/.
+                # Save once to obtain the article ID. The model's upload_to
+                # function can then store ad_image in its ID-specific folder.
                 uploaded_ad = form.cleaned_data.get("ad_image")
                 if uploaded_ad:
                     article.ad_image = None
+
                 article.save()
+
                 if uploaded_ad:
                     article.ad_image = uploaded_ad
                     article.save(update_fields=["ad_image"])
+
                 form.save_m2m()
-                messages.success(request, "Artículo guardado. Puedes continuar editándolo o marcarlo como listo.")
+                messages.success(
+                    request,
+                    "Artículo guardado. Puedes continuar editándolo o marcarlo como listo.",
+                )
                 return redirect("dashboard")
     else:
         form = ArticleForm()
-    return render(request, "articles/editor.html", {"form": form, "heading": "Nuevo artículo"})
+
+    return render(
+        request,
+        "articles/editor.html",
+        {"form": form, "heading": "Nuevo artículo"},
+    )
 
 
 @writer_required
 def article_edit(request, pk):
     article = get_object_or_404(Article, pk=pk)
+
     if not can_manage_article(request.user, article):
         messages.error(request, "Solo puedes editar tus propios artículos.")
         return redirect("dashboard")
-    if get_user_role(request.user) == "editor" and article.author_id != request.user.id:
-        messages.error(request, "El editor puede revisar y publicar, pero la edición corresponde al escritor.")
-        return redirect("dashboard")
+
     if article.is_archived:
-        messages.error(request, "No puedes editar un artículo archivado. Restáuralo primero.")
+        messages.error(
+            request,
+            "No puedes editar un artículo archivado. Restáuralo primero.",
+        )
         return redirect("dashboard")
+
     if article.status == "published" and not is_editor(request.user):
-        messages.error(request, "Un artículo publicado debe ser devuelto por un editor para poder editarse.")
+        messages.error(
+            request,
+            "Un artículo publicado debe ser devuelto por un editor para poder editarse.",
+        )
         return redirect("dashboard")
+
     if request.method == "POST":
         form = ArticleForm(request.POST, request.FILES, instance=article)
+
         if form.is_valid():
             try:
                 normalize_ad_url(form.cleaned_data.get("ad_url"))
             except ValidationError as exc:
                 form.add_error("ad_url", exc)
+
             if not form.errors:
                 save_article_with_featured(form)
                 messages.success(request, "Cambios guardados.")
                 return redirect("dashboard")
     else:
         form = ArticleForm(instance=article)
-    return render(request, "articles/editor.html", {
-        "form": form, "heading": "Editar artículo", "article": article,
-    })
+
+    return render(
+        request,
+        "articles/editor.html",
+        {"form": form, "heading": "Editar artículo", "article": article},
+    )
 
 
 @writer_required
 @require_POST
 def article_mark_ready(request, pk):
     article = get_object_or_404(Article, pk=pk)
-    if is_editor(request.user) or article.author_id != request.user.id:
-        messages.error(request, "Solo el escritor propietario puede enviar este artículo a revisión.")
+
+    # An editor may mark their own article as ready too. They cannot use
+    # this action to mark another writer's article as ready.
+    if article.author_id != request.user.id:
+        messages.error(
+            request,
+            "Solo el autor puede marcar su artículo como listo.",
+        )
     elif article.is_archived:
         messages.error(request, "Restaura el artículo antes de enviarlo a revisión.")
     elif article.status == "published":
@@ -201,7 +262,8 @@ def article_mark_ready(request, pk):
     else:
         article.status = "ready"
         article.save(update_fields=["status", "updated_at"])
-        messages.success(request, "Artículo enviado a revisión editorial.")
+        messages.success(request, "Artículo marcado como listo para publicación.")
+
     return redirect("dashboard")
 
 
@@ -209,14 +271,22 @@ def article_mark_ready(request, pk):
 @require_POST
 def article_reopen(request, pk):
     article = get_object_or_404(Article, pk=pk)
-    if is_editor(request.user) or article.author_id != request.user.id:
-        messages.error(request, "Solo el escritor propietario puede cambiar el estado de trabajo.")
+
+    if article.author_id != request.user.id:
+        messages.error(
+            request,
+            "Solo el autor puede cambiar el estado de trabajo de este artículo.",
+        )
     elif article.is_archived or article.status == "published":
-        messages.error(request, "Este artículo no se puede reabrir desde su estado actual.")
+        messages.error(
+            request,
+            "Este artículo no se puede reabrir desde su estado actual.",
+        )
     else:
         article.status = "in_progress"
         article.save(update_fields=["status", "updated_at"])
         messages.success(request, "Artículo marcado como en proceso.")
+
     return redirect("dashboard")
 
 
@@ -224,18 +294,31 @@ def article_reopen(request, pk):
 @require_POST
 def article_publish(request, pk):
     article = get_object_or_404(Article, pk=pk)
+
     if not is_editor(request.user):
-        messages.error(request, "Solo un editor o administrador puede publicar artículos.")
+        messages.error(
+            request,
+            "Solo un editor o administrador puede publicar artículos.",
+        )
     elif article.is_archived:
-        messages.error(request, "No puedes publicar un artículo archivado. Restáuralo primero.")
+        messages.error(
+            request,
+            "No puedes publicar un artículo archivado. Restáuralo primero.",
+        )
     elif article.status != "ready":
-        messages.error(request, "Solo puedes publicar artículos que el escritor haya marcado como listos.")
+        messages.error(
+            request,
+            "Solo puedes publicar artículos que estén marcados como listos.",
+        )
     else:
         article.status = "published"
         if not article.published_at:
             article.published_at = timezone.now()
-        article.save(update_fields=["status", "published_at", "updated_at"])
+        article.save(
+            update_fields=["status", "published_at", "updated_at"]
+        )
         messages.success(request, "Artículo publicado.")
+
     return redirect("dashboard")
 
 
@@ -243,15 +326,22 @@ def article_publish(request, pk):
 @require_POST
 def article_archive(request, pk):
     article = get_object_or_404(Article, pk=pk)
-    # Editors/admins manage the publication lifecycle for every article;
-    # writers may archive only their own work.
+
+    # Editors/admins can archive any article. Writers can archive only
+    # articles they authored.
     if not (is_editor(request.user) or article.author_id == request.user.id):
         messages.error(request, "No puedes archivar artículos de otros escritores.")
     else:
         article.is_archived = True
         article.is_featured = False
-        article.save(update_fields=["is_archived", "is_featured", "updated_at"])
-        messages.success(request, "Artículo archivado. Ya no aparece en el sitio público.")
+        article.save(
+            update_fields=["is_archived", "is_featured", "updated_at"]
+        )
+        messages.success(
+            request,
+            "Artículo archivado. Ya no aparece en el sitio público.",
+        )
+
     return redirect("dashboard")
 
 
@@ -259,12 +349,14 @@ def article_archive(request, pk):
 @require_POST
 def article_unarchive(request, pk):
     article = get_object_or_404(Article, pk=pk)
+
     if not (is_editor(request.user) or article.author_id == request.user.id):
         messages.error(request, "No puedes restaurar artículos de otros escritores.")
     else:
         article.is_archived = False
         article.save(update_fields=["is_archived", "updated_at"])
         messages.success(request, "Artículo restaurado.")
+
     return redirect("dashboard")
 
 
@@ -272,22 +364,30 @@ def article_unarchive(request, pk):
 @require_POST
 def article_delete(request, pk):
     article = get_object_or_404(Article, pk=pk)
+
     if not (article.author_id == request.user.id or is_admin(request.user)):
         messages.error(request, "No puedes eliminar artículos de otros escritores.")
     else:
         article.delete()
         messages.success(request, "Artículo eliminado permanentemente.")
+
     return redirect("dashboard")
 
 
 @login_required
 def donation_page_edit(request):
     if not (is_editor(request.user) or is_admin(request.user)):
-        messages.error(request, "Solo editores y administradores pueden modificar la página de donaciones.")
+        messages.error(
+            request,
+            "Solo editores y administradores pueden modificar la página de donaciones.",
+        )
         return redirect("home")
+
     page, _ = DonationPage.objects.get_or_create(pk=1)
+
     if request.method == "POST":
         form = DonationPageForm(request.POST, instance=page)
+
         if form.is_valid():
             page = form.save(commit=False)
             page.updated_by = request.user
@@ -296,7 +396,12 @@ def donation_page_edit(request):
             return redirect("donation_page")
     else:
         form = DonationPageForm(instance=page)
-    return render(request, "articles/donation_page_edit.html", {"form": form, "page": page})
+
+    return render(
+        request,
+        "articles/donation_page_edit.html",
+        {"form": form, "page": page},
+    )
 
 
 def donation_page(request):
